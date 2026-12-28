@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全市场行业快照（2026-12-27 14:36）· 券商晨报视图</title>
+<script src="assets/echarts.min.js"></script>
+<script src="data/market.js"></script>
+<script src="data/data.js"></script>
+<style>
+:root{
+  --bg:#f4f5f7;
+  --panel:#ffffff;
+  --ink:#111827;
+  --ink-2:#374151;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --line-soft:#eef0f3;
+  --up:#b2182b;
+  --down:#1b7837;
+  --up-soft:#fdf1f1;
+  --down-soft:#edf6ef;
+  --neutral:#eef1f5;
+  --accent:#5b4b8a;
+  --accent-soft:#f3f0fa;
+  --amber:#8a5a00;
+  --amber-bg:#fff7e6;
+  --amber-line:#f0d49a;
+  --font:"Inter","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body[data-palette="cb"]{
+  --up:#1f6fb2;
+  --down:#c25e00;
+  --up-soft:#eef5fb;
+  --down-soft:#fbf1e7;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.page{max-width:1360px;margin:0 auto;padding:26px 26px 48px;}
+button,select{font-family:inherit;}
+.up{color:var(--up);}
+.down{color:var(--down);}
+.flat{color:var(--muted);}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#7c8594;margin-bottom:8px;font-weight:600;}
+h1{margin:0 0 8px;font-size:25px;line-height:1.38;font-weight:650;letter-spacing:-.01em;}
+.sub{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.7;}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;color:var(--ink-2);}
+.chip.amber{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line);font-weight:600;}
+.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 14px;}
+.hl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;min-width:0;}
+.hl-label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em;margin-bottom:8px;}
+.hl-value{font-size:24px;font-weight:680;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums;margin-bottom:6px;}
+.hl-unit{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0;}
+.hl-value-text{font-size:18px;line-height:1.4;letter-spacing:-.005em;}
+.hl-note{font-size:12px;color:var(--ink-2);line-height:1.65;}
+.hl-note b{font-weight:650;}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;}
+.control{display:flex;align-items:center;gap:8px;min-width:0;}
+.control-right{margin-left:auto;}
+.control-label{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;}
+.seg-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;color:var(--ink-2);cursor:pointer;line-height:1.2;white-space:nowrap;}
+.seg-btn span{color:var(--muted);font-variant-numeric:tabular-nums;}
+.seg-btn:hover{border-color:#c7ccd5;}
+.seg-btn.is-active{background:#111827;border-color:#111827;color:#fff;}
+.seg-btn.is-active span{color:#cbd5e1;}
+.select{appearance:auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px 8px;font-size:11.5px;color:var(--ink-2);max-width:250px;cursor:pointer;}
+.btn{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 10px;font-size:11.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;}
+.btn:hover{border-color:#c7ccd5;background:#fafafa;}
+.btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:#3f326a;}
+button:focus-visible,select:focus-visible{outline:2px solid #2563eb;outline-offset:2px;}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin-bottom:14px;min-width:0;}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+.panel h3{margin:0 0 4px;font-size:13.5px;line-height:1.5;font-weight:650;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.v-index{display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:#4d3d83;border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:700;letter-spacing:.02em;}
+.panel-sub{margin:0;font-size:11.5px;color:var(--muted);line-height:1.65;}
+.panel-sub b{color:var(--ink-2);font-weight:600;}
+.panel-foot{margin:8px 0 0;font-size:11px;color:#7c8594;line-height:1.6;}
+.chart{width:100%;min-width:0;}
+.v1-chart{height:460px;margin-top:8px;}
+.v2-chart{height:442px;margin-top:6px;}
+.v3-chart{height:200px;margin-top:4px;}
+.v4-chart{height:320px;margin-top:4px;}
+.grid-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,0.9fr);gap:14px;align-items:start;margin-bottom:0;}
+.grid-two .panel{margin-bottom:14px;}
+.legend{display:flex;flex-direction:column;gap:5px;min-width:280px;max-width:430px;}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);}
+.legend-title{font-weight:600;color:var(--ink-2);}
+.legend-tick{font-weight:600;white-space:nowrap;}
+.gradient-scale{display:flex;flex-direction:column;gap:2px;flex:1;min-width:156px;}
+.gradient-bar{display:block;height:8px;border-radius:999px;border:1px solid #e4e7ec;background:linear-gradient(90deg,var(--down) 0%,var(--neutral) 50%,var(--up) 100%);}
+.gradient-ticks{display:flex;justify-content:space-between;font-size:10px;color:#8a93a3;font-variant-numeric:tabular-nums;}
+.legend-notes{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:10.5px;color:#7c8594;}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle;background:#fff;}
+.swatch.gold{border:2px solid #eab308;}
+.swatch.black{border:2px solid #111827;}
+.pct-legend{display:flex;align-items:center;gap:9px;font-size:10.5px;color:#7c8594;white-space:nowrap;padding-top:2px;}
+.pct-bar{display:inline-block;width:104px;height:8px;border:1px solid #e4e7ec;border-radius:999px;background:linear-gradient(90deg,#f6f4fb,#4b3f7a);}
+.v2-filterbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:7px 0;margin:8px 0 2px;}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--ink-2);position:relative;}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;}
+.switch-track{display:inline-flex;align-items:center;width:30px;height:16px;border-radius:999px;background:#d1d5db;padding:2px;box-sizing:border-box;flex:none;transition:background .12s ease;}
+.switch-thumb{width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .12s ease;}
+.switch input:checked + .switch-track{background:var(--amber);}
+.switch input:checked + .switch-track .switch-thumb{transform:translateX(14px);}
+.switch input:focus-visible + .switch-track{outline:2px solid #2563eb;outline-offset:2px;}
+.switch-hint{font-size:10.5px;color:#7c8594;line-height:1.5;}
+.state-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fafafa;padding:2px 8px;font-size:10.5px;color:#7c8594;font-variant-numeric:tabular-nums;}
+.state-pill.is-on{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber);}
+.selected-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;min-height:28px;}
+.sel-name{font-size:20px;font-weight:680;letter-spacing:-.01em;margin-right:2px;}
+.dir-pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;background:#f5f6f8;}
+.dir-pill.up{color:var(--up);background:var(--up-soft);}
+.dir-pill.down{color:var(--down);background:var(--down-soft);}
+.dir-pill.flat{color:var(--muted);}
+.soft-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11px;color:#4d3d83;background:var(--accent-soft);font-variant-numeric:tabular-nums;}
+.flag{display:inline-flex;align-items:center;border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber);border-radius:999px;padding:2px 8px;font-size:10.5px;line-height:1.4;}
+.flag.quiet{border-color:var(--line);background:#fafafa;color:#7c8594;}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}
+.metric{border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;background:#fbfbfc;min-width:0;}
+.metric-label{font-size:10.5px;color:var(--muted);margin-bottom:3px;}
+.metric-value{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.35;word-break:break-word;}
+.metric-note{font-size:10.5px;color:#7c8594;line-height:1.5;margin-top:2px;word-break:break-word;}
+.detail-line{font-size:11.5px;color:var(--ink-2);line-height:1.65;display:flex;gap:5px 14px;flex-wrap:wrap;align-items:center;margin-bottom:2px;}
+.detail-line b{font-weight:650;color:var(--ink);}
+.select-wrap .select{max-width:236px;}
+.note-warn{background:var(--amber-bg);border:1px solid var(--amber-line);color:#7c5200;border-radius:9px;padding:7px 10px;font-size:11px;line-height:1.65;margin:6px 0 8px;}
+.bg-facts{display:flex;flex-wrap:wrap;gap:5px 4px;font-size:11.5px;color:var(--ink-2);margin:0 0 2px;line-height:1.6;}
+.bg-facts b{font-weight:650;}
+.reasoning{margin:6px 0 14px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 14px;}
+.reasoning summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink-2);}
+.reason-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;}
+.reason-card{border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px;background:#fbfbfc;font-size:11px;line-height:1.7;color:#4b5563;}
+.reason-card b{color:var(--ink);}
+.foot{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;color:#7c8594;font-size:11px;line-height:1.8;}
+.foot p{margin:0 0 6px;}
+.foot b{color:var(--ink-2);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.tt-title{font-weight:650;margin-bottom:4px;color:#111827;}
+.tt-title .tt-muted{font-weight:400;color:#6b7280;font-size:11px;}
+.tt-muted{color:#6b7280;font-size:11px;}
+@media (max-width:1120px){
+  .grid-two{grid-template-columns:1fr;}
+}
+@media (max-width:940px){
+  .highlights{grid-template-columns:1fr;}
+  .reason-grid{grid-template-columns:1fr;}
+  .control-right{margin-left:0;}
+}
+@media (max-width:760px){
+  .page{padding:18px 14px 32px;}
+  h1{font-size:21px;}
+  .v1-chart{height:420px;}
+  .v3-chart{height:200px;}
+  .v4-chart{height:280px;}
+  .metric-grid{grid-template-columns:1fr 1fr;}
+  .legend{min-width:0;max-width:100%;}
+}
+@media print{
+  body{background:#fff;}
+  .page{max-width:none;padding:0;}
+  .toolbar,.reasoning{display:none;}
+  .panel,.hl{border-color:#ddd;}
+  .panel{break-inside:avoid;}
+  .highlights{break-inside:avoid;}
+}
+</style>
+</head>
+<body data-palette="rg">
+<main class="page">
+  <header class="head">
+    <div class="eyebrow">券商投研 · 卖方行业 · 每日晨报视图</div>
+    <h1 id="headline">全市场行业快照：90 个行业中 85 个下跌，行业净流入合计 -843.17 亿元</h1>
+    <p class="sub">数据时点 2026-12-27 14:36（盘中快照，非收盘） · 来源：同花顺行业板块（akshare: stock_board_industry_summary_ths）</p>
+    <div class="meta-row" aria-label="数据概要">
+      <span class="chip amber">盘中快照 14:36 · 非收盘</span>
+      <span class="chip">90 个行业</span>
+      <span class="chip">成交额合计 12,349.91 亿元</span>
+      <span class="chip">涨跌幅中位数 <span class="down">-2.76% ▼</span></span>
+    </div>
+  </header>
+
+  <section class="highlights" aria-label="三个看点">
+    <article class="hl">
+      <div class="hl-label">下跌面</div>
+      <div class="hl-value">85 <span class="hl-unit">/ 90 个行业</span></div>
+      <div class="hl-note">行业下跌；涨跌幅中位数 <b class="down">-2.76% ▼</b>；成交额合计 <b>12,349.91 亿元</b>。</div>
+    </article>
+    <article class="hl">
+      <div class="hl-label">逆势上涨</div>
+      <div class="hl-value">5 <span class="hl-unit">个行业</span></div>
+      <div class="hl-note">保险 <b class="up">+1.93% ▲</b>（5 涨 / 0 跌）；银行 <b class="up">+0.47% ▲</b>（净流入 44.12 亿元）。</div>
+    </article>
+    <article class="hl">
+      <div class="hl-label">综合候选前三</div>
+      <div class="hl-value hl-value-text">文化传媒 · 消费电子 · 影视院线</div>
+      <div class="hl-note">四维截面分位等权；<b class="down">-4.45% ▼</b> / <b class="down">-5.17% ▼</b> / <b class="down">-6.49% ▼</b>。</div>
+    </article>
+  </section>
+
+  <section class="toolbar" aria-label="视图控制">
+    <div class="control">
+      <span class="control-label">V2 候选筛选</span>
+      <div class="seg" role="group" aria-label="V2 候选方向筛选">
+        <button type="button" class="seg-btn is-active" data-filter="all" aria-pressed="true">全部 <span>90</span></button>
+        <button type="button" class="seg-btn" data-filter="up" aria-pressed="false">上涨 <span>5</span></button>
+        <button type="button" class="seg-btn" data-filter="down" aria-pressed="false">下跌 <span>85</span></button>
+      </div>
+    </div>
+    <div class="control">
+      <label class="control-label" for="sortBy">V2 排序</label>
+      <select id="sortBy" class="select" aria-label="V2 候选排序">
+        <option value="comp">综合分（降序，默认）</option>
+        <option value="pct">涨跌幅分位</option>
+        <option value="net">净流入强度分位</option>
+        <option value="breadth">涨跌家数结构分位</option>
+        <option value="amount">成交额分位</option>
+      </select>
+    </div>
+    <div class="control control-right">
+      <button type="button" id="paletteToggle" class="btn" aria-pressed="false">色板：红涨绿跌（A 股）</button>
+      <button type="button" id="resetBtn" class="btn">重置选择与筛选</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="v1title">
+    <div class="panel-head">
+      <div>
+        <h3 id="v1title"><span class="v-index">V1</span> 行业总览：面积 = 成交额，颜色 = 涨跌幅</h3>
+        <p class="panel-sub">同花顺行业板块 · 90 个行业 · <b>2026-12-27 14:36 快照</b> · 悬停看精确值，点击行业查看剖面；小面积行业标签隐藏。</p>
+      </div>
+      <div class="legend" aria-label="树图图例">
+        <div class="legend-row">
+          <span class="legend-title">涨跌幅</span>
+          <span class="legend-tick down">▼ 跌</span>
+          <span class="gradient-scale">
+            <span class="gradient-bar" aria-hidden="true"></span>
+            <span class="gradient-ticks"><span>-6.5%</span><span>0</span><span>+6.5%</span></span>
+          </span>
+          <span class="legend-tick up">▲ 涨</span>
+        </div>
+        <div class="legend-notes">
+          <span><i class="swatch gold"></i>金色描边：综合候选前三</span>
+          <span><i class="swatch black"></i>黑框：当前选中</span>
+          <span>▲/▼ 与正负号冗余编码</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart v1-chart" id="v1" role="img" aria-label="行业树图：面积表示成交额，颜色表示涨跌幅；包含 90 个同花顺行业，时点 2026-12-27 14:36。"></div>
+  </section>
+
+  <section class="grid-two">
+    <section class="panel" aria-labelledby="v2title">
+      <div class="panel-head">
+        <div>
+          <h3 id="v2title"><span class="v-index">V2</span> 异常候选：四维截面分位等权排序</h3>
+          <p class="panel-sub" id="v2sub">筛选：全部行业；候选集：按综合分降序取前 12（不设固定阈值）；当前排序：综合分（降序）；单元格 = 原始值，颜色 = 截面分位（0–100）；改排序只改变显示顺序。</p>
+        </div>
+        <div class="pct-legend" aria-hidden="true">
+          <span>分位</span><span class="pct-bar"></span><span>0–100</span>
+        </div>
+      </div>
+      <div class="v2-filterbar" aria-label="V2 背离筛选">
+        <label class="switch" for="breadthDivToggle">
+          <input type="checkbox" id="breadthDivToggle">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text">仅看背离（⚠）</span>
+        </label>
+        <span class="switch-hint">只保留“涨跌家数方向与涨跌幅相反”的行；⚠ 显示在行业名后</span>
+        <span class="state-pill" id="breadthDivState" aria-live="polite">未开启</span>
+      </div>
+      <div class="chart v2-chart" id="v2" role="img" aria-label="异常候选热力表：行为行业，列为综合分与四个维度；颜色为截面分位，单元格显示原始值。"></div>
+      <p class="panel-foot">候选集先按方向筛选，再按“仅看背离（⚠）”过滤（若开启），按综合分降序取前 12；改排序只改变显示顺序。⚠ = 家数背离（涨跌家数方向与涨跌幅相反）；≠ = 资金背离（净流入方向与涨跌幅相反）；点击单元格选中行业。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="v3title">
+      <div class="panel-head">
+        <div>
+          <h3 id="v3title"><span class="v-index">V3</span> 选中行业剖面</h3>
+          <p class="panel-sub">截面分位 0–100 只表示相对位置；原始值见卡片。</p>
+        </div>
+        <div class="select-wrap">
+          <label for="industrySelect" class="sr-only">定位行业</label>
+          <select id="industrySelect" class="select" aria-label="定位行业"></select>
+        </div>
+      </div>
+      <div class="selected-bar" id="selectedBar"></div>
+      <div class="metric-grid" id="metricGrid"></div>
+      <div class="detail-line" id="detailLine"></div>
+      <div class="chart v3-chart" id="v3" role="img" aria-label="选中行业四维截面分位条形图。"></div>
+    </section>
+  </section>
+
+  <section class="panel" aria-labelledby="v4title">
+    <div class="panel-head">
+      <div>
+        <h3 id="v4title"><span class="v-index">V4</span> 背景参考（非当日）：中国石油 601857 与沪深300、布伦特</h3>
+        <p class="panel-sub" id="v4sub">统一基期 2025-01-22 = 100 · 线性坐标 · 纵轴 70–180（非零基线） · 区间 2025-01-22 至 2026-11-27</p>
+      </div>
+    </div>
+    <div class="note-warn">时点不同：背景数据截至 2026-11-27，行业快照为 2026-12-27 14:36。本视图不参与异常评分，也不用于推断当日行业涨跌；仅展示区间走势，未计算相关性 / 因果。</div>
+    <div class="bg-facts" id="bgFacts">区间累计：中国石油 +52.0% · 沪深300 +7.0% · 布伦特 +16.2% · 收盘区间 7.34–14.02 元</div>
+    <div class="chart v4-chart" id="v4" role="img" aria-label="背景折线图：中国石油、沪深300、布伦特归一化指数，基期 2025-01-22 = 100，线性坐标。"></div>
+    <p class="panel-foot">来源：data.js（腾讯行情 · 不复权）；个股为不复权日线，区间 2025-01-22 至 2026-11-27；与行业快照不同期，仅作背景。</p>
+  </section>
+
+  <details class="reasoning">
+    <summary>设计理由卡（V1–V4，点击展开）</summary>
+    <div class="reason-grid">
+      <article class="reason-card"><b>V1 行业总览（树图）</b><br>编码：面积 = 成交额，颜色 = 涨跌幅（0 中性、±6.5% 发散），金色描边 = 综合候选前三，黑框 = 当前选中；交互：悬停精确值、点击选中。<br>理由：R04、R08、R10、R11、R12、R14、R15、R25；弱化：小面积标签与精确比较，交给 V2/V3。</article>
+      <article class="reason-card"><b>V2 异常候选（热力表）</b><br>编码：行 = 行业、列 = 综合分与四维原始值，色 = 截面分位（紫色顺序色板）；交互：方向筛选、仅看背离（⚠）开关、维度排序（默认综合分降序）、点击选中（连接）。<br>理由：R05、R11、R14、R25、R26、R27、R29；弱化：不设固定阈值、不隐藏原始值。</article>
+      <article class="reason-card"><b>V3 选中行业剖面（分位条形 + 原始值卡片）</b><br>编码：长度 = 截面分位（0–100，零基线），文本 = 原始值；交互：与 V1/V2 联动、下拉定位、重置。<br>理由：R05、R07、R17、R20、R28、R29；弱化：不用双 Y 轴，不用雷达图或饼图比较不同量纲。</article>
+      <article class="reason-card"><b>V4 背景参考（归一化折线）</b><br>编码：x = 日期，y = 基期 100 的指数（线性轴），线型与颜色区分三条序列；交互：悬停。理由：R07、R22、R23、R32；R19 未触发（约 22 个月、区间约 +52%，未达多倍波动），使用线性轴；弱化：不展示成交量与口径未明的 sector 字段，不参与异常计算。</article>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <p><b>口径</b>：异常综合分 = |涨跌幅|、|净流入 / 成交额|、|上涨家数占比 − 50%| × 2、成交额四项的 90 行业截面分位等权平均（0–100）；不设固定阈值，仅作候选排序；分位高只表示相对更极端，不代表涨跌方向。⚠ 家数背离 = 涨跌幅与涨跌家数方向相反；≠ 资金背离 = 涨跌幅与净流入方向相反（均在 tooltip 与 V3 单独标注）。</p>
+    <p><b>行业数据来源</b>：同花顺行业板块（akshare: stock_board_industry_summary_ths） · 数据时点 2026-12-27 14:36（盘中快照，非收盘） · 仅做当日横向比较，不能推断连续异动。</p>
+    <p><b>背景数据来源</b>：data.js（中国石油 601857 不复权日线；字段含 hs300、brent） · 来源：腾讯行情 · 不复权 · 区间 2025-01-22 至 2026-11-27 · 与行业快照不同期，仅作个股背景，不参与异常评分。</p>
+    <p><b>图表</b>：ECharts 5.5.1（本地 echarts.min.js） · 读者驱动的探索型视图；截图时请保留数据时点与来源。</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var M = window.MARKET;
+  var D = window.DATA;
+  var echartsLib = window.echarts;
+  var headlineEl = document.getElementById('headline');
+  if (!M || !Array.isArray(M.rows) || !echartsLib) {
+    if (headlineEl) headlineEl.textContent = '数据或图表库未加载：请检查 market.js 与 echarts.min.js 的相对路径。';
+    return;
+  }
+
+  var ASOF = M.asof || '—';
+  var FONT = '"Inter","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif';
+
+  var rows = M.rows.map(function (raw) {
+    var total = Number(raw.up) + Number(raw.down);
+    return {
+      name: raw.name,
+      pct: Number(raw.pct),
+      amount: Number(raw.amount),
+      net: Number(raw.net),
+      up: Number(raw.up),
+      down: Number(raw.down),
+      lead: raw.lead || '—',
+      leadPct: Number(raw.leadPct),
+      total: total,
+      upRatio: total > 0 ? Number(raw.up) / total : 0.5,
+      netInt: Number(raw.amount) ? Number(raw.net) / Number(raw.amount) : 0
+    };
+  });
+  var N = rows.length;
+
+  function rankPercentiles(values) {
+    var idx = values.map(function (v, i) { return { v: v, i: i }; }).sort(function (a, b) { return a.v - b.v; });
+    var out = new Array(values.length);
+    var i = 0;
+    while (i < idx.length) {
+      var j = i;
+      while (j + 1 < idx.length && idx[j + 1].v === idx[i].v) j++;
+      var avg = (i + j) / 2;
+      var p = values.length > 1 ? avg / (values.length - 1) * 100 : 50;
+      for (var k = i; k <= j; k++) out[idx[k].i] = p;
+      i = j + 1;
+    }
+    return out;
+  }
+
+  var pPct = rankPercentiles(rows.map(function (r) { return Math.abs(r.pct); }));
+  var pNet = rankPercentiles(rows.map(function (r) { return Math.abs(r.netInt); }));
+  var pBreadth = rankPercentiles(rows.map(function (r) { return Math.abs(r.upRatio - 0.5) * 2; }));
+  var pAmt = rankPercentiles(rows.map(function (r) { return r.amount; }));
+
+  rows.forEach(function (r, i) {
+    r.pPct = pPct[i];
+    r.pNet = pNet[i];
+    r.pBreadth = pBreadth[i];
+    r.pAmt = pAmt[i];
+    r.comp = (r.pPct + r.pNet + r.pBreadth + r.pAmt) / 4;
+    r.divNet = (r.pct > 0 && r.net < 0) || (r.pct < 0 && r.net > 0);
+    r.divBreadth = (r.pct > 0 && r.upRatio < 0.5) || (r.pct < 0 && r.upRatio > 0.5);
+    r.divergence = r.divNet || r.divBreadth;
+  });
+
+  function compareComp(a, b) {
+    return (b.comp - a.comp) || (Math.abs(b.pct) - Math.abs(a.pct)) || (b.amount - a.amount);
+  }
+
+  var sortedByComp = rows.slice().sort(compareComp);
+  var top3 = sortedByComp.slice(0, 3);
+  var byName = Object.create(null);
+  rows.forEach(function (r) { byName[r.name] = r; });
+
+  var top3Names = Object.create(null);
+  top3.forEach(function (r) { top3Names[r.name] = true; });
+
+  var forceLabels = Object.create(null);
+  top3.forEach(function (r) { forceLabels[r.name] = true; });
+  rows.slice().sort(function (a, b) { return Math.abs(b.pct) - Math.abs(a.pct) || b.amount - a.amount; })
+    .slice(0, 3).forEach(function (r) { forceLabels[r.name] = true; });
+  rows.filter(function (r) { return r.pct > 0; }).sort(function (a, b) { return b.pct - a.pct; })
+    .slice(0, 3).forEach(function (r) { forceLabels[r.name] = true; });
+
+  var state = {
+    selected: top3[0].name,
+    filter: 'all',
+    sort: 'comp',
+    onlyBreadthDiv: false,
+    palette: 'rg'
+  };
+
+  var MAX_ABS = Math.ceil(Math.max.apply(null, rows.map(function (r) { return Math.abs(r.pct); })) * 10) / 10;
+  var PALETTES = {
+    rg: { up: '#b2182b', down: '#1b7837', neutral: '#eef1f5' },
+    cb: { up: '#1f6fb2', down: '#c25e00', neutral: '#eef1f5' }
+  };
+  var PCT_LOW = '#f6f4fb';
+  var PCT_HIGH = '#4b3f7a';
+
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function hexToRgb(hex) {
+    hex = String(hex).replace('#', '');
+    if (hex.length === 3) hex = hex.charAt(0) + hex.charAt(0) + hex.charAt(1) + hex.charAt(1) + hex.charAt(2) + hex.charAt(2);
+    return { r: parseInt(hex.slice(0, 2), 16), g: parseInt(hex.slice(2, 4), 16), b: parseInt(hex.slice(4, 6), 16) };
+  }
+  function rgbToHex(r, g, b) {
+    function h(v) { var s = Math.round(Math.max(0, Math.min(255, v))).toString(16); return s.length === 1 ? '0' + s : s; }
+    return '#' + h(r) + h(g) + h(b);
+  }
+  function mixColor(a, b, t) {
+    var ca = hexToRgb(a), cb = hexToRgb(b), u = clamp01(t);
+    return rgbToHex(ca.r + (cb.r - ca.r) * u, ca.g + (cb.g - ca.g) * u, ca.b + (cb.b - ca.b) * u);
+  }
+  function luminance(hex) {
+    var c = hexToRgb(hex);
+    function ch(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+  }
+  function contrastRatio(a, b) {
+    var la = luminance(a), lb = luminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function textColorOn(bg) {
+    return contrastRatio(bg, '#ffffff') >= contrastRatio(bg, '#111827') ? '#ffffff' : '#111827';
+  }
+  function percentileColor(v) { return mixColor(PCT_LOW, PCT_HIGH, clamp01(v / 100)); }
+  function pctColor(v, pal) {
+    var t = clamp01(Math.abs(v) / MAX_ABS);
+    return mixColor(pal.neutral, v >= 0 ? pal.up : pal.down, t);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function arrow(v) { return v > 0 ? '▲' : (v < 0 ? '▼' : '—'); }
+  function pctText(v) { return (v > 0 ? '+' : '') + v.toFixed(2) + '% ' + arrow(v); }
+  function dirClass(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
+  function netText(v) { return (v > 0 ? '+' : '') + v.toFixed(2) + ' 亿元'; }
+  function netShort(v) { return (v > 0 ? '+' : '') + v.toFixed(2) + '亿'; }
+  function netIntText(v) { return (v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%'; }
+  function amountText(v) { return Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function flagsOf(r) {
+    var arr = [];
+    if (r.divBreadth) arr.push('⚠ 家数背离');
+    if (r.divNet) arr.push('≠ 资金背离');
+    return arr;
+  }
+
+  function baseTooltip(formatter) {
+    return {
+      trigger: 'item',
+      confine: true,
+      transitionDuration: 0,
+      backgroundColor: '#ffffff',
+      borderColor: '#e5e7eb',
+      borderWidth: 1,
+      padding: [10, 12],
+      textStyle: { color: '#111827', fontSize: 12, lineHeight: 1.7, fontFamily: FONT },
+      extraCssText: 'border-radius:8px; box-shadow:none;',
+      formatter: formatter
+    };
+  }
+
+  var v1El = document.getElementById('v1');
+  var v2El = document.getElementById('v2');
+  var v3El = document.getElementById('v3');
+  var v4El = document.getElementById('v4');
+  var v1Chart = echartsLib.init(v1El);
+  var v2Chart = echartsLib.init(v2El);
+  var v3Chart = echartsLib.init(v3El);
+  var v4Chart = echartsLib.init(v4El);
+  var allCharts = [v1Chart, v2Chart, v3Chart, v4Chart];
+
+  function treemapTooltip(p) {
+    var d = p && p.data;
+    if (!d) return '';
+    return '<div class="tt-title">' + esc(d.name) + ' <span class="' + dirClass(d.pct) + '">' + pctText(d.pct) + '</span></div>' +
+      '<div>成交额 ' + amountText(d.amount) + ' 亿元 · 净流入 ' + netText(d.net) + '</div>' +
+      '<div>涨跌家数 ' + d.up + '↑ / ' + d.down + '↓（上涨占比 ' + (d.up + d.down > 0 ? (d.up / (d.up + d.down) * 100).toFixed(1) : '—') + '%）</div>' +
+      '<div>领涨股 ' + esc(d.lead) + ' ' + pctText(d.leadPct) + '</div>' +
+      '<div class="tt-muted">数据时点 ' + esc(ASOF) + '</div>';
+  }
+
+  function buildV1Option() {
+    var pal = PALETTES[state.palette];
+    var data = rows.slice().sort(function (a, b) { return b.amount - a.amount; }).map(function (r) {
+      var selected = r.name === state.selected;
+      var isTop3 = !!top3Names[r.name];
+      var forced = !!forceLabels[r.name];
+      var show = r.amount >= 120 || forced || selected;
+      var full = r.amount >= 200;
+      var treeLabel = full ? (r.name + '\n' + pctText(r.pct)) : r.name;
+      var color = pctColor(r.pct, pal);
+      var borderColor = '#ffffff', borderWidth = 1;
+      if (selected) { borderColor = '#111827'; borderWidth = 4; }
+      else if (isTop3) { borderColor = '#eab308'; borderWidth = 3; }
+      return {
+        name: r.name,
+        value: r.amount,
+        pct: r.pct,
+        amount: r.amount,
+        net: r.net,
+        up: r.up,
+        down: r.down,
+        lead: r.lead,
+        leadPct: r.leadPct,
+        treeLabel: treeLabel,
+        itemStyle: { color: color, borderColor: borderColor, borderWidth: borderWidth },
+        label: {
+          show: show,
+          color: textColorOn(color),
+          fontSize: full ? 11 : 10,
+          lineHeight: full ? 15 : 13,
+          fontWeight: (selected || isTop3) ? 600 : 500
+        }
+      };
+    });
+
+    return {
+      animation: false,
+      textStyle: { fontFamily: FONT },
+      tooltip: baseTooltip(treemapTooltip),
+      series: [{
+        type: 'treemap',
+        left: 0,
+        right: 0,
+        top: 4,
+        bottom: 4,
+        roam: false,
+        nodeClick: false,
+        breadcrumb: { show: false },
+        visibleMin: 1,
+        squareRatio: 1.15,
+        itemStyle: { borderColor: '#ffffff', borderWidth: 1, gapWidth: 1 },
+        label: {
+          show: true,
+          position: 'inside',
+          align: 'center',
+          verticalAlign: 'middle',
+          fontFamily: FONT,
+          color: '#111827',
+          formatter: function (p) { return p.data && p.data.treeLabel ? p.data.treeLabel : p.name; }
+        },
+        emphasis: { itemStyle: { borderColor: '#374151', borderWidth: 2 } },
+        data: data
+      }]
+    };
+  }
+
+  function filterLabel(key) {
+    return { all: '全部行业', up: '上涨行业', down: '下跌行业' }[key] || '全部行业';
+  }
+  function sortLabel(key) {
+    return { comp: '综合分（降序）', pct: '涨跌幅分位', net: '净流入强度分位', breadth: '涨跌家数结构分位', amount: '成交额分位' }[key] || '综合分（降序）';
+  }
+  function sortMetric(r, key) {
+    if (key === 'pct') return r.pPct;
+    if (key === 'net') return r.pNet;
+    if (key === 'breadth') return r.pBreadth;
+    if (key === 'amount') return r.pAmt;
+    return r.comp;
+  }
+  function currentCandidates() {
+    var pool = rows.filter(function (r) {
+      if (state.filter === 'up' && !(r.pct > 0)) return false;
+      if (state.filter === 'down' && !(r.pct < 0)) return false;
+      if (state.onlyBreadthDiv && !r.divBreadth) return false;
+      return true;
+    });
+    var picked = pool.slice().sort(compareComp).slice(0, 12);
+    picked.sort(function (a, b) {
+      var d = sortMetric(b, state.sort) - sortMetric(a, state.sort);
+      return d || compareComp(a, b);
+    });
+    return picked;
+  }
+
+  function buildV2Option(candidates) {
+    var xCats = ['综合分', '涨跌幅', '净流入强度', '涨跌家数', '成交额'];
+    var yCats = candidates.map(function (r) { return r.name; });
+    var cells = [];
+    candidates.forEach(function (r, yi) {
+      var values = [
+        { key: 'comp', p: r.comp, text: r.comp.toFixed(1) },
+        { key: 'pct', p: r.pPct, text: pctText(r.pct) },
+        { key: 'net', p: r.pNet, text: netShort(r.net) + ' · ' + netIntText(r.netInt) },
+        { key: 'breadth', p: r.pBreadth, text: r.up + '↑ / ' + r.down + '↓' },
+        { key: 'amount', p: r.pAmt, text: amountText(r.amount) + '亿' }
+      ];
+      values.forEach(function (v, xi) {
+        var color = percentileColor(v.p);
+        cells.push({
+          value: [xi, yi, v.p],
+          industry: r.name,
+          metric: v.key,
+          labelText: v.text,
+          itemStyle: {
+            color: color,
+            borderColor: r.name === state.selected ? '#111827' : '#ffffff',
+            borderWidth: r.name === state.selected ? 2 : 1
+          },
+          label: { color: textColorOn(color) }
+        });
+      });
+    });
+
+    var tt = baseTooltip(function (p) {
+      var r = p && p.data ? byName[p.data.industry] : null;
+      if (!r) return '';
+      return '<div class="tt-title">' + esc(r.name) + ' <span class="' + dirClass(r.pct) + '">' + pctText(r.pct) + '</span><span class="tt-muted"> 综合分 ' + r.comp.toFixed(1) + '</span></div>' +
+        '<div>成交额 ' + amountText(r.amount) + ' 亿元 · 净流入 ' + netText(r.net) + '（强度 ' + netIntText(r.netInt) + '）</div>' +
+        '<div>涨跌家数 ' + r.up + '↑ / ' + r.down + '↓（上涨占比 ' + (r.upRatio * 100).toFixed(1) + '%）· 领涨股 ' + esc(r.lead) + ' ' + pctText(r.leadPct) + '</div>' +
+        '<div>分位：综合 ' + Math.round(r.comp) + ' · 涨跌幅 ' + Math.round(r.pPct) + ' · 净流入 ' + Math.round(r.pNet) + ' · 家数 ' + Math.round(r.pBreadth) + ' · 成交额 ' + Math.round(r.pAmt) + '</div>' +
+        '<div class="tt-muted">⚠ 家数背离：' + (r.divBreadth ? '是' : '否') + ' · ≠ 资金背离：' + (r.divNet ? '是' : '否') + ' · 数据时点 ' + esc(ASOF) + '</div>';
+    });
+
+    return {
+      animation: false,
+      textStyle: { fontFamily: FONT },
+      tooltip: tt,
+      grid: { left: 160, right: 12, top: 36, bottom: 8 },
+      xAxis: {
+        type: 'category',
+        position: 'top',
+        data: xCats,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 11, fontWeight: 600, margin: 10, interval: 0 }
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: yCats,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: {
+          color: '#1f2937',
+          fontSize: 11.5,
+          margin: 8,
+          interval: 0,
+          formatter: function (name) {
+            var r = byName[name];
+            var a = r ? (r.pct > 0 ? '▲' : (r.pct < 0 ? '▼' : '—')) : '';
+            return a + ' ' + name + (r && r.divBreadth ? ' ⚠' : '') + (r && r.divNet ? ' ≠' : '');
+          }
+        }
+      },
+      series: [{
+        type: 'heatmap',
+        data: cells,
+        label: {
+          show: true,
+          fontFamily: FONT,
+          fontSize: 10.5,
+          formatter: function (p) { return p.data && p.data.labelText ? p.data.labelText : ''; }
+        },
+        itemStyle: { borderColor: '#ffffff', borderWidth: 1 },
+        emphasis: { itemStyle: { borderColor: '#374151', borderWidth: 2 } }
+      }]
+    };
+  }
+
+  function metricList(r) {
+    return [
+      { key: 'pct', label: '涨跌幅', percentile: r.pPct, raw: pctText(r.pct), def: '|涨跌幅| 的 90 行业截面分位' },
+      { key: 'net', label: '净流入强度', percentile: r.pNet, raw: netText(r.net) + '（强度 ' + netIntText(r.netInt) + '）', def: '|净流入 / 成交额| 的截面分位' },
+      { key: 'breadth', label: '涨跌家数结构', percentile: r.pBreadth, raw: r.up + '↑ / ' + r.down + '↓（上涨占比 ' + (r.upRatio * 100).toFixed(1) + '%）', def: '|上涨家数占比 − 50%| × 2 的截面分位' },
+      { key: 'amount', label: '成交额', percentile: r.pAmt, raw: amountText(r.amount) + ' 亿元', def: '成交额的截面分位' }
+    ];
+  }
+
+  function buildV3Option(r) {
+    var metrics = metricList(r);
+    var tt = baseTooltip(function (p) {
+      var m = metrics[p.dataIndex];
+      if (!m) return '';
+      return '<div class="tt-title">' + esc(r.name) + ' · ' + esc(m.label) + '</div>' +
+        '<div>原始值：' + esc(m.raw) + '</div>' +
+        '<div>截面分位：' + Math.round(m.percentile) + ' / 100</div>' +
+        '<div class="tt-muted">' + esc(m.def) + '</div>' +
+        '<div class="tt-muted">数据时点 ' + esc(ASOF) + '</div>';
+    });
+    return {
+      animation: false,
+      textStyle: { fontFamily: FONT },
+      tooltip: tt,
+      grid: { left: 92, right: 34, top: 8, bottom: 26 },
+      xAxis: {
+        type: 'value',
+        min: 0,
+        max: 100,
+        interval: 20,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#6b7280', fontSize: 11 },
+        splitLine: { lineStyle: { color: '#eef0f3' } }
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: metrics.map(function (m) { return m.label; }),
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#374151', fontSize: 11.5, margin: 10, interval: 0 }
+      },
+      series: [{
+        type: 'bar',
+        barWidth: 14,
+        showBackground: true,
+        backgroundStyle: { color: '#f5f3fb' },
+        data: metrics.map(function (m) { return m.percentile; }),
+        label: {
+          show: true,
+          position: 'right',
+          color: '#4b5563',
+          fontSize: 11,
+          formatter: function (p) { return String(Math.round(p.value)); }
+        },
+        itemStyle: { color: '#6b5b95', borderRadius: [0, 4, 4, 0] },
+        emphasis: { itemStyle: { color: '#54458a' } },
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          lineStyle: { type: 'dashed', color: '#9ca3af', width: 1 },
+          label: { show: true, position: 'insideEndTop', formatter: '市场中位 50', color: '#6b7280', fontSize: 10 },
+          data: [{ xAxis: 50 }]
+        }
+      }]
+    };
+  }
+
+  function buildIndustrySelect() {
+    var sel = document.getElementById('industrySelect');
+    if (!sel) return;
+    sel.innerHTML = sortedByComp.map(function (r) {
+      return '<option value="' + esc(r.name) + '">' + arrow(r.pct) + ' ' + esc(r.name) + '（综合 ' + r.comp.toFixed(1) + '）</option>';
+    }).join('');
+  }
+
+  function renderV3() {
+    var r = byName[state.selected];
+    if (!r) return;
+    var sel = document.getElementById('industrySelect');
+    if (sel) sel.value = r.name;
+    var fl = flagsOf(r);
+    var flagHtml = fl.length
+      ? fl.map(function (t) { return '<span class="flag">' + esc(t) + '</span>'; }).join('')
+      : '<span class="flag quiet">无方向背离标记</span>';
+    var selectedBar = document.getElementById('selectedBar');
+    if (selectedBar) {
+      selectedBar.innerHTML = '<span class="sel-name">' + esc(r.name) + '</span>' +
+        '<span class="dir-pill ' + dirClass(r.pct) + '">' + pctText(r.pct) + '</span>' +
+        '<span class="soft-badge">综合分 ' + r.comp.toFixed(1) + '</span>' + flagHtml;
+    }
+    var metricGrid = document.getElementById('metricGrid');
+    if (metricGrid) {
+      metricGrid.innerHTML =
+        '<div class="metric"><div class="metric-label">涨跌幅</div><div class="metric-value ' + dirClass(r.pct) + '">' + pctText(r.pct) + '</div><div class="metric-note">分位 ' + Math.round(r.pPct) + '</div></div>' +
+        '<div class="metric"><div class="metric-label">净流入</div><div class="metric-value ' + dirClass(r.net) + '">' + netText(r.net) + '</div><div class="metric-note">强度 ' + netIntText(r.netInt) + ' · 分位 ' + Math.round(r.pNet) + '</div></div>' +
+        '<div class="metric"><div class="metric-label">涨跌家数</div><div class="metric-value"><span class="up">' + r.up + '↑</span> / <span class="down">' + r.down + '↓</span></div><div class="metric-note">上涨占比 ' + (r.upRatio * 100).toFixed(1) + '% · 分位 ' + Math.round(r.pBreadth) + '</div></div>' +
+        '<div class="metric"><div class="metric-label">成交额</div><div class="metric-value">' + amountText(r.amount) + ' 亿元</div><div class="metric-note">分位 ' + Math.round(r.pAmt) + '</div></div>';
+    }
+    var detailLine = document.getElementById('detailLine');
+    if (detailLine) {
+      detailLine.innerHTML = '<span>领涨股：<b>' + esc(r.lead) + '</b> ' + pctText(r.leadPct) + '</span>' +
+        '<span>综合分：<b>' + r.comp.toFixed(1) + '</b>（四维截面分位等权）</span>' +
+        '<span>领涨股仅作线索，不参与异常分计算</span>';
+    }
+    v3El.setAttribute('aria-label', '选中行业 ' + r.name + ' 的四维截面分位条形图');
+    v3Chart.setOption(buildV3Option(r), true);
+  }
+
+  function renderV1() {
+    v1Chart.setOption(buildV1Option(), true);
+  }
+
+  function renderV2() {
+    var candidates = currentCandidates();
+    var filterText = filterLabel(state.filter) + (state.onlyBreadthDiv ? ' + 仅看背离（⚠）' : '');
+    var height = 56 + Math.max(1, candidates.length) * 32;
+    v2El.style.height = height + 'px';
+    v2Chart.resize();
+    v2Chart.setOption(buildV2Option(candidates), true);
+    var sub = document.getElementById('v2sub');
+    if (sub) {
+      sub.textContent = '筛选：' + filterText + '；候选集：按综合分降序取前 ' + candidates.length +
+        '（不设固定阈值）；当前排序：' + sortLabel(state.sort) +
+        '；单元格 = 原始值，颜色 = 截面分位（0–100）；改排序只改变显示顺序。';
+    }
+    var statePill = document.getElementById('breadthDivState');
+    if (statePill) {
+      statePill.textContent = state.onlyBreadthDiv ? ('已开启 · ' + candidates.length + ' 行') : '未开启';
+      if (state.onlyBreadthDiv) statePill.classList.add('is-on'); else statePill.classList.remove('is-on');
+    }
+    v2El.setAttribute('aria-label', '异常候选热力表：筛选' + filterText + '，当前排序 ' + sortLabel(state.sort) + '；颜色为截面分位，单元格显示原始值。');
+  }
+
+  function buildV4() {
+    if (!D || !Array.isArray(D.dates) || !Array.isArray(D.close) || !Array.isArray(D.hs300) || !Array.isArray(D.brent)) {
+      v4El.innerHTML = '<div style="padding:24px;color:#6b7280;font-size:12px;">背景数据未加载：请检查 data.js。</div>';
+      return;
+    }
+    var len = Math.min(D.dates.length, D.close.length, D.hs300.length, D.brent.length);
+    if (len < 2) return;
+    function norm(arr) {
+      var base = arr[0];
+      return arr.slice(0, len).map(function (v) { return +(v / base * 100).toFixed(2); });
+    }
+    var close = D.close.slice(0, len);
+    var hs = D.hs300.slice(0, len);
+    var brent = D.brent.slice(0, len);
+    var dates = D.dates.slice(0, len);
+    var nClose = norm(close), nHs = norm(hs), nBrent = norm(brent);
+    var allVals = nClose.concat(nHs, nBrent);
+    var minN = Math.min.apply(null, allVals);
+    var maxN = Math.max.apply(null, allVals);
+    var yMin = Math.max(10, Math.floor(minN / 10) * 10);
+    var yMax = Math.ceil(maxN / 10) * 10;
+    var retClose = (close[len - 1] / close[0] - 1) * 100;
+    var retHs = (hs[len - 1] / hs[0] - 1) * 100;
+    var retBrent = (brent[len - 1] / brent[0] - 1) * 100;
+    var minClose = Math.min.apply(null, close);
+    var maxClose = Math.max.apply(null, close);
+    var facts = document.getElementById('bgFacts');
+    if (facts) {
+      facts.innerHTML = '区间累计：中国石油 <b class="' + dirClass(retClose) + '">' + pctText(retClose) + '</b> · 沪深300 ' +
+        pctText(retHs) + ' · 布伦特 ' + pctText(retBrent) + ' · 收盘区间 ' + minClose.toFixed(2) + '–' + maxClose.toFixed(2) + ' 元';
+    }
+    var v4sub = document.getElementById('v4sub');
+    if (v4sub) {
+      v4sub.textContent = '统一基期 ' + dates[0] + ' = 100 · 线性坐标 · 纵轴 ' + yMin + '–' + yMax +
+        '（非零基线） · 区间 ' + dates[0] + ' 至 ' + dates[len - 1];
+    }
+    var skip = Math.max(0, Math.ceil(len / 7) - 1);
+
+    var tt = baseTooltip(function (p) {
+      if (!p || !p.length) return '';
+      var i = p[0].dataIndex;
+      return '<div class="tt-title">' + esc(dates[i]) + '</div>' +
+        '<div>中国石油 601857：收盘 ' + close[i].toFixed(2) + ' 元 · 指数 ' + nClose[i].toFixed(1) + '</div>' +
+        '<div>沪深300：' + Number(hs[i]).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' · 指数 ' + nHs[i].toFixed(1) + '</div>' +
+        '<div>布伦特：' + Number(brent[i]).toFixed(2) + ' 美元 · 指数 ' + nBrent[i].toFixed(1) + '</div>' +
+        '<div class="tt-muted">基期 ' + esc(dates[0]) + ' = 100 · 线性坐标</div>';
+    });
+    tt.trigger = 'axis';
+    tt.axisPointer = { type: 'line', lineStyle: { color: '#cbd5e1', width: 1 } };
+
+    v4Chart.setOption({
+      animation: false,
+      textStyle: { fontFamily: FONT },
+      tooltip: tt,
+      legend: {
+        top: 0,
+        right: 10,
+        icon: 'roundRect',
+        itemWidth: 16,
+        itemHeight: 4,
+        itemGap: 14,
+        textStyle: { fontSize: 11, color: '#4b5563', fontFamily: FONT },
+        data: ['中国石油 601857', '沪深300', '布伦特']
+      },
+      grid: { left: 56, right: 18, top: 34, bottom: 26 },
+      xAxis: {
+        type: 'category',
+        data: dates,
+        boundaryGap: false,
+        axisLine: { lineStyle: { color: '#d1d5db' } },
+        axisTick: { show: false },
+        axisLabel: {
+          color: '#6b7280',
+          fontSize: 10.5,
+          interval: skip,
+          formatter: function (v) { return String(v).slice(0, 7); }
+        }
+      },
+      yAxis: {
+        type: 'value',
+        min: yMin,
+        max: yMax,
+        name: '指数（线性轴）',
+        nameTextStyle: { color: '#6b7280', fontSize: 11, fontFamily: FONT },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#6b7280', fontSize: 11, formatter: function (v) { return v; } },
+        splitLine: { lineStyle: { color: '#eef0f3' } }
+      },
+      series: [
+        {
+          name: '中国石油 601857',
+          type: 'line',
+          data: nClose,
+          showSymbol: false,
+          smooth: false,
+          lineStyle: { width: 1.8, color: '#1f3a5f' },
+          itemStyle: { color: '#1f3a5f' },
+          emphasis: { focus: 'series' }
+        },
+        {
+          name: '沪深300',
+          type: 'line',
+          data: nHs,
+          showSymbol: false,
+          smooth: false,
+          lineStyle: { width: 1.5, color: '#2a9d8f', type: [5, 4] },
+          itemStyle: { color: '#2a9d8f' },
+          emphasis: { focus: 'series' }
+        },
+        {
+          name: '布伦特',
+          type: 'line',
+          data: nBrent,
+          showSymbol: false,
+          smooth: false,
+          lineStyle: { width: 1.5, color: '#b7791f', type: [2, 3] },
+          itemStyle: { color: '#b7791f' },
+          emphasis: { focus: 'series' }
+        }
+      ]
+    }, true);
+  }
+
+  function syncFilterButtons() {
+    var buttons = document.querySelectorAll('[data-filter]');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var on = btn.getAttribute('data-filter') === state.filter;
+      if (on) btn.classList.add('is-active'); else btn.classList.remove('is-active');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function applyPalette() {
+    document.body.setAttribute('data-palette', state.palette);
+    var btn = document.getElementById('paletteToggle');
+    if (btn) {
+      btn.textContent = state.palette === 'rg' ? '色板：红涨绿跌（A 股）' : '色板：蓝涨橙跌（色盲友好）';
+      btn.setAttribute('aria-pressed', state.palette === 'cb' ? 'true' : 'false');
+    }
+    renderV1();
+  }
+
+  function selectIndustry(name) {
+    if (!byName[name] || state.selected === name) return;
+    state.selected = name;
+    renderV1();
+    renderV2();
+    renderV3();
+  }
+
+  v1Chart.on('click', function (p) {
+    if (p && p.data && p.data.name) selectIndustry(p.data.name);
+  });
+  v2Chart.on('click', function (p) {
+    if (p && p.data && p.data.industry) selectIndustry(p.data.industry);
+  });
+
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  Array.prototype.forEach.call(filterBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      if (!f || f === state.filter) return;
+      state.filter = f;
+      syncFilterButtons();
+      renderV2();
+    });
+  });
+
+  var sortSel = document.getElementById('sortBy');
+  if (sortSel) {
+    sortSel.addEventListener('change', function () {
+      state.sort = sortSel.value;
+      renderV2();
+    });
+  }
+
+  var breadthToggle = document.getElementById('breadthDivToggle');
+  if (breadthToggle) {
+    breadthToggle.addEventListener('change', function () {
+      state.onlyBreadthDiv = breadthToggle.checked;
+      renderV2();
+    });
+  }
+
+  var paletteBtn = document.getElementById('paletteToggle');
+  if (paletteBtn) {
+    paletteBtn.addEventListener('click', function () {
+      state.palette = state.palette === 'rg' ? 'cb' : 'rg';
+      applyPalette();
+    });
+  }
+
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state.filter = 'all';
+      state.sort = 'comp';
+      state.onlyBreadthDiv = false;
+      state.selected = top3[0].name;
+      if (sortSel) sortSel.value = 'comp';
+      if (breadthToggle) breadthToggle.checked = false;
+      syncFilterButtons();
+      renderV1();
+      renderV2();
+      renderV3();
+    });
+  }
+
+  var industrySel = document.getElementById('industrySelect');
+  if (industrySel) {
+    industrySel.addEventListener('change', function () {
+      selectIndustry(industrySel.value);
+    });
+  }
+
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', function () {
+      allCharts.forEach(function (c) { c.resize(); });
+    });
+  }
+
+  buildIndustrySelect();
+  renderV1();
+  renderV2();
+  renderV3();
+  buildV4();
+})();
+</script>
+</body>
+</html>

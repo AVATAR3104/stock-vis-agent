@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国石油（601857）近两年股价复盘</title>
+<script src="assets/echarts.min.js"></script>
+<script src="data/data.js"></script>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --stock: #2563eb;
+    --benchmark: #94a3b8;
+    --oil: #d97706;
+    --range: #cbd5e1;
+    --up: #b42318;
+    --down: #067647;
+    --focus: #2563eb;
+  }
+  body.cb {
+    --up: #d97706;
+    --down: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 26px 24px 44px; }
+  .hero {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px 20px;
+  }
+  .eyebrow { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; }
+  h1 { margin: 6px 0 8px; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .lead { margin: 14px 0 18px; color: #1e293b; font-size: 16px; line-height: 1.65; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--soft); }
+  .card-label { color: var(--muted); font-size: 12px; }
+  .card-value { margin: 3px 0 1px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
+  .card-sub { color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .card-aux { background: #fff; border-style: dashed; }
+  .card-aux .card-value { font-size: 21px; }
+  .card-aux .card-label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+  .fact-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid #64748b; border-radius: 10px; background: #f1f5f9; color: #334155; font-size: 13px; line-height: 1.6; }
+  .fact-tag { flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; background: #e2e8f0; color: #475569; font-size: 11px; font-weight: 600; }
+  .fact-text { flex: 1 1 auto; min-width: 0; }
+  .fact-text strong { color: var(--ink); font-weight: 700; }
+  .fact-note { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+  .tri { font-size: 0.68em; vertical-align: 0.12em; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .notice { margin: 14px 0 0; padding-left: 10px; border-left: 3px solid var(--line); color: #475569; font-size: 12.5px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .state { margin-right: auto; color: var(--muted); font-size: 12.5px; }
+  .btn {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: #cbd5e1; }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 4px; font-size: 12.5px; }
+  .toc a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+  .toc a:hover { color: var(--ink); border-bottom-color: var(--line); }
+  .panel {
+    margin-top: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px 18px;
+  }
+  .kicker { margin: 0 0 6px; color: var(--muted); font-size: 11px; letter-spacing: 0.1em; }
+  .panel h2 { margin: 0 0 7px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+  .desc { margin: 0; max-width: 92ch; color: #475569; font-size: 14px; line-height: 1.7; }
+  .chart { width: 100%; }
+  .chart-tall { height: 500px; }
+  .chart-short { height: 280px; }
+  .chart-mid { height: 500px; }
+  .chart-mini { height: 150px; }
+  .hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .reason { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); color: #475569; font-size: 12.5px; }
+  .reason summary { cursor: pointer; color: var(--muted); }
+  .reason summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .reason dl { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 5px 12px; margin: 10px 0 0; }
+  .reason dt { color: #334155; font-weight: 600; }
+  .reason dd { margin: 0; line-height: 1.65; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr); gap: 26px; align-items: start; }
+  .subhead { margin: 6px 0 8px; font-size: 14px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .data-table caption { caption-side: top; text-align: left; color: var(--muted); font-size: 12px; padding-bottom: 6px; }
+  .data-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .data-table td { padding: 8px 6px; border-bottom: 1px solid #eef2f7; text-align: right; white-space: nowrap; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table tr:last-child td { border-bottom: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .big-line { margin: 4px 0 6px; color: #1e293b; font-size: 16px; line-height: 1.7; }
+  .big-line strong { font-weight: 700; }
+  .range-labels { display: flex; justify-content: space-between; gap: 12px; margin-top: -6px; color: var(--muted); font-size: 12px; }
+  .scatter-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; }
+  .meta { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: var(--soft); color: #334155; font-size: 12.5px; }
+  .filter-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; }
+  select {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 12.5px;
+  }
+  select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .scatter-note { margin-top: 10px; color: #475569; font-size: 12.5px; line-height: 1.7; }
+  .scatter-note p { margin: 4px 0; }
+  .readme {
+    margin-top: 18px;
+    padding: 20px 24px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .readme h2 { margin: 0; font-size: 16px; }
+  .readme ul { margin: 8px 0 0; padding-left: 20px; color: #475569; font-size: 12.5px; line-height: 1.8; }
+  .readme li { margin: 2px 0; }
+  .footer { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .load-warning { margin: 18px auto; max-width: 900px; padding: 14px 16px; border: 1px solid #fecaca; border-radius: 10px; background: #fef2f2; color: #991b1b; font-size: 13px; }
+  .tt-title { margin-bottom: 4px; color: var(--ink); font-weight: 700; }
+  .tt-row { line-height: 1.7; color: var(--text); }
+  .tt-muted { color: var(--muted); }
+  .tt-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: 0.05em; }
+  .tt-dot.stock { background: var(--stock); }
+  .tt-dot.bench { background: var(--benchmark); }
+  .tt-dot.oil { background: var(--oil); }
+  @media (max-width: 980px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+    .chart-tall { height: 440px; }
+    .chart-mid { height: 420px; }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .page { padding: 16px 12px 32px; }
+    .hero, .panel, .readme { padding-left: 16px; padding-right: 16px; }
+    h1 { font-size: 24px; }
+    .chart-tall { height: 380px; }
+    .chart-short { height: 300px; }
+    .chart-mid { height: 380px; }
+    .reason dl { grid-template-columns: 1fr; }
+    .reason dt { margin-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div id="load-warning" class="load-warning" hidden>图表库或数据没有加载成功。请确认 <code>assets/echarts.min.js</code> 与 <code>data/data.js</code> 的相对路径正确。</div>
+
+  <header class="hero">
+    <p class="eyebrow">普通股民 · 电脑端 · 两年复盘</p>
+    <h1>中国石油（601857）近两年股价复盘</h1>
+    <p class="sub">2025-01-22 至 2026-11-27 · 日线 · 不复权（股价涨跌不含分红） · 数据来源：腾讯行情</p>
+    <p class="lead">这两年收盘价从 <strong>8.23 元</strong>到 <strong>12.51 元</strong>，涨 <strong class="up">52.0%</strong>；最大的一次回撤是从 <strong>13.24 元</strong>跌到 <strong>8.68 元</strong>，<strong class="down">-34.4%</strong>。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">区间涨跌（不复权）</div>
+        <div class="card-value up">+52.0% <span class="tri">▲</span></div>
+        <div class="card-sub">8.23 → 12.51 元；同期沪深300 <span class="up">+7.0%</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">最大回撤（收盘价）</div>
+        <div class="card-value down">-34.4% <span class="tri">▼</span></div>
+        <div class="card-sub">2026-03-04 的 13.24 元 → 2026-06-30 的 8.68 元</div>
+      </div>
+      <div class="card">
+        <div class="card-label">现在的位置</div>
+        <div class="card-value">93.5% 分位</div>
+        <div class="card-sub">12.51 元；447 个交易日中，418 天收盘价不高于它</div>
+      </div>
+      <div class="card card-aux">
+        <div class="card-label">与油价日收益相关 <span class="tag">补充</span></div>
+        <div class="card-value">r = <span id="daily-r">0.185</span></div>
+        <div class="card-sub">R² = <span id="daily-r2-card">0.034</span> · n = <span id="daily-n-card">446</span></div>
+        <div class="card-sub">日简单收益率、全样本、相关不等于因果</div>
+      </div>
+    </div>
+    <div class="fact-strip" role="note" aria-label="近期事实：近5个交易日，2026-11-20至2026-11-27，收盘价13.22元到12.51元，下跌5.37%；短窗口，不代表全区间。">
+      <span class="fact-tag">近期事实</span>
+      <span class="fact-text">近 5 个交易日（2026-11-20 → 2026-11-27）：<strong>13.22 → 12.51 元</strong>，<strong class="down">−5.37%</strong></span>
+      <span class="fact-note">短窗口，不代表全区间</span>
+    </div>
+    <p class="notice">只摆数据事实，不给买卖建议，也不预测涨跌。数据口径、来源和时间写在页面底部。</p>
+    <div class="controls">
+      <span class="state" id="state-text">当前：未选回撤 · 散点=全部年份 · 配色=红涨绿跌</span>
+      <button class="btn" id="reset-btn" type="button">重置选择</button>
+      <button class="btn" id="cb-btn" type="button" aria-pressed="false">色盲友好配色（蓝橙）</button>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="视图导航">
+    <a href="#view-overview">1 · 两年走势</a>
+    <a href="#view-drawdown">2 · 跌幅最大的回撤</a>
+    <a href="#view-position">3 · 现在的位置</a>
+    <a href="#view-oil">4 · 油价对照</a>
+    <a href="#view-scatter">5 · 5 日涨跌散点</a>
+    <a href="#view-notes">口径与说明</a>
+  </nav>
+
+  <section class="panel" id="view-overview">
+    <p class="kicker">视图 1 / 5 · 总览</p>
+    <h2>两年走势：中国石油 +52.0%，沪深300 +7.0%</h2>
+    <p class="desc">两条线都从 2025-01-22 = 100 开始，共用一条纵轴；不是双 Y 轴。浅色竖带是你在下方选中的回撤时段。</p>
+    <div id="chart-overview" class="chart chart-tall" role="img" aria-label="2025-01-22 至 2026-11-27 中国石油与沪深300的指数化收盘走势，两条线都从100开始。"></div>
+    <p class="hint">纵轴为指数（2025-01-22 = 100）。为看清涨跌差距，纵轴从 80 起，不是从 0 起；两条线共用这一把尺子。</p>
+    <details class="reason">
+      <summary>设计理由卡（点开看）</summary>
+      <dl>
+        <dt>图表类型</dt><dd>双序列指数化折线图（共同纵轴）</dd>
+        <dt>编码映射</dt><dd>日期 → x 轴位置；收盘价 / 起点 × 100 → y 轴位置；颜色、线型、图例 → 中国石油与沪深300；顶部三张主结论卡 + 一张补充指标卡 → 区间涨跌、最大回撤、当前分位、与油价日收益相关；近期事实条 → 近 5 个交易日价格变化与短窗口提示。</dd>
+        <dt>交互</dt><dd>悬停看日期、收盘价与指数值；点击视图 2 的回撤条后，本图高亮对应时段；图例可开关；顶部状态栏显示当前选择。</dd>
+        <dt>理由</dt><dd>R07 / R20：单位不同先指数化、共用尺度，不用双 Y 轴；R22：同一时间范围与基准日；R17：折线纵轴截断已标明；R25 / R28：概览优先、悬停看细节；R30 / R31：先给结论，再逐步展开。</dd>
+        <dt>弱化或隐藏</dt><dd>不展示 K 线、均线、成交量、行业指数；不在主图里堆每日涨跌数字，避免把噪声当主信号。</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="panel" id="view-drawdown">
+    <p class="kicker">视图 2 / 5 · 回撤</p>
+    <h2>跌幅最大的 3 次回撤：最大一次 -34.4%</h2>
+    <p class="desc">“跌得最惨”按阶段高点到随后低点的收盘价跌幅来算。点击条形，会在上方走势图和下方散点图里一起标出那段；再点一次取消。</p>
+    <div class="two-col">
+      <div>
+        <div id="chart-drawdown" class="chart chart-short" role="img" aria-label="中国石油近两年跌幅最大的三次回撤横向条形图，最大一次为2026年3月4日至6月30日的34.4%。"></div>
+        <p class="hint">条形从 0 起；条形越长，跌幅越大。第 2 次截至 2026-11-27 尚未收复 14.02 元的高点。</p>
+      </div>
+      <div>
+        <h3 class="subhead">单日跌幅最大的 5 天</h3>
+        <table class="data-table" aria-label="单日跌幅最大的五个交易日">
+          <thead>
+            <tr>
+              <th scope="col">日期</th>
+              <th scope="col">前收盘（元）</th>
+              <th scope="col">收盘（元）</th>
+              <th scope="col">单日跌幅</th>
+            </tr>
+          </thead>
+          <tbody id="drops-body"></tbody>
+        </table>
+        <p class="hint">按相邻交易日收盘价计算；▼ 与负号同时标出下跌。</p>
+      </div>
+    </div>
+    <details class="reason">
+      <summary>设计理由卡（点开看）</summary>
+      <dl>
+        <dt>图表类型</dt><dd>横向条形图（回撤前 3）+ 小表（单日跌幅前 5）</dd>
+        <dt>编码映射</dt><dd>回撤幅度 → 条的长度（x 轴从 0 起）；阶段日期 → y 轴类别；颜色 + ▼ + 负号 → 下跌；小表中的数字 → 精确值。</dd>
+        <dt>交互</dt><dd>点击条形选中/取消；选中后在走势图加时段带、在散点图高亮该时段样本；状态栏持续显示选择；悬停显示峰谷日期与价格。</dd>
+        <dt>理由</dt><dd>R05：长度比面积更容易精确比较；R17：条形零基线；R15：A 股红涨绿跌并加 ▼/负号，另提供蓝橙配色；R34：选中状态有边框和文字，不只靠细微变色；R33：只标数据事实，不给下跌硬配新闻原因；R26 / R29：联动与可重置状态。</dd>
+        <dt>弱化或隐藏</dt><dd>不列出全部 16 次小回撤；不显示单日跌幅的全部 446 天；不做 3D、爆炸或装饰效果。</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="panel" id="view-position">
+    <p class="kicker">视图 3 / 5 · 现在的位置</p>
+    <h2>现在 12.51 元：过去两年 93.5% 的交易日收盘价不高于它</h2>
+    <p class="desc">这里只看“价格在两年区间里偏高还是偏低”，不是判断公司贵不贵。横轴是收盘价（元，不复权）；这是位置尺，不是从 0 起的条形图。</p>
+    <div class="big-line">现在 <strong>12.51 元</strong> · 过去两年 <strong>447</strong> 个交易日中，有 <strong>418</strong> 天收盘价不高于它（<strong>93.5%</strong>）；比两年收盘高点 <strong>14.02 元</strong>低 <strong class="down">10.8%</strong>。</div>
+    <div id="chart-position" class="chart chart-mini" role="img" aria-label="中国石油两年收盘价区间位置尺：最低7.34元，中位9.80元，最高14.02元，当前12.51元。"></div>
+    <div class="range-labels"><span>两年最低 7.34 元</span><span>中位 9.80 元</span><span>两年最高 14.02 元</span></div>
+    <p class="hint">只说明价格在自身两年区间里的位置，不代表估值高低，也不代表以后会涨会跌。</p>
+    <details class="reason">
+      <summary>设计理由卡（点开看）</summary>
+      <dl>
+        <dt>图表类型</dt><dd>横向区间位置尺（折线 + 散点标记、位置编码）</dd>
+        <dt>编码映射</dt><dd>收盘价（元） → x 轴位置；两年最低 / 中位 / 最高 → 区间端点与文字；当前收盘价 → 强调标记；93.5% → 大号文字与说明。</dd>
+        <dt>交互</dt><dd>悬停当前标记看日期、收盘价与两年区间；右上角“重置选择”可清除其他视图的选择状态。</dd>
+        <dt>理由</dt><dd>R05：位置比面积、颜色更精确；R11：只突出一个主信号（现在在哪）；R24：不用 3D、面积或装饰；R29：口径与状态可见。横轴端点是实际最低/最高价，本视图不比较条长，所以不适用条形图的零基线要求。</dd>
+        <dt>弱化或隐藏</dt><dd>不展示 25% / 75% 分位、K 线、成交量；不把“价格分位高”说成“估值贵”。</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="panel" id="view-oil">
+    <p class="kicker">视图 4 / 5 · 油价对照</p>
+    <h2>油价对照：同样从 100 起，股价 +52.0%，布伦特 +16.2%</h2>
+    <p class="desc">按你选的方案 A：两边都从 2025-01-22 = 100 开始，共用一条纵轴。这样可以比较相对走势，但不是在证明“油价涨、股价就涨”。</p>
+    <div id="chart-oil" class="chart chart-mid" role="img" aria-label="中国石油收盘价指数与布伦特原油价格指数均从100开始的同期相对走势。"></div>
+    <p class="hint">股价单位是元/股，油价单位是美元/桶，原始价格在悬停提示里。相关不等于因果；不把油价当作股价涨跌的原因。</p>
+    <details class="reason">
+      <summary>设计理由卡（点开看）</summary>
+      <dl>
+        <dt>图表类型</dt><dd>双序列指数化折线图（共同纵轴，非双 Y 轴）</dd>
+        <dt>编码映射</dt><dd>日期 → x 轴位置；股价指数、油价指数 → y 轴位置；颜色、图例 → 中国石油与布伦特；悬停提示 → 原始价格、单位、指数值。</dd>
+        <dt>交互</dt><dd>悬停看同一天的股价与油价；图例可开关；本视图不跟随回撤条高亮，避免把回撤时段读成油价造成的。</dd>
+        <dt>理由</dt><dd>R07 / R20：单位不同先指数化、同轴比较，避免双轴造成的伪相关；R23：相关不等于因果；R33：不编造事件解释；R28：悬停给精确值与单位。</dd>
+        <dt>弱化或隐藏</dt><dd>不同单位的原始价格不放在同一轴上（只在悬停里）；不显示行业指数（sector）；不标新闻事件，不把油价当原因。</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="panel" id="view-scatter">
+    <p class="kicker">视图 5 / 5 · 5 日涨跌散点</p>
+    <h2>油价和股价的 5 日涨跌：同向，但相关不等于因果</h2>
+    <p class="desc">每个点是一段 5 个交易日的涨跌（点的日期取窗口结束日）。点越往右上，说明那 5 天里股价和油价都越涨。直线是统计拟合，不是预测线。</p>
+    <div class="scatter-meta-row">
+      <div id="scatter-meta" class="meta">样本区间：计算中…</div>
+      <label class="filter-label" for="year-filter">散点样本年份
+        <select id="year-filter">
+          <option value="all">全部年份</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+        </select>
+      </label>
+    </div>
+    <div id="chart-scatter" class="chart chart-mid" role="img" aria-label="中国石油与布伦特原油5日涨跌散点图，含回归线、样本区间、样本数和R平方。"></div>
+    <div class="scatter-note">
+      <p>R² 越接近 1，说明两组涨跌越能被同一条直线解释；这里 R²≈<span id="scatter-r2-inline">0.29</span>。若改用每日涨跌，R²≈<span id="daily-r2">0.034</span>（<span id="daily-n">446</span> 个样本）。</p>
+      <p>顶部“与油价日收益相关”卡固定使用全样本的每日涨跌（446 个样本），不随这里的年份筛选变化；本图默认是 5 日滚动涨跌，两者口径不同。</p>
+      <p>这些只是同期关联：股票还受大盘、公司盈利、分红、汇率等因素影响；不能据此说油价是原因。样本是 5 日滚动涨跌，相邻样本的 5 天窗口有重叠。</p>
+    </div>
+    <details class="reason">
+      <summary>设计理由卡（点开看）</summary>
+      <dl>
+        <dt>图表类型</dt><dd>散点图 + 线性回归线</dd>
+        <dt>编码映射</dt><dd>5 日股价涨跌幅 → x 轴位置；5 日布伦特涨跌幅 → y 轴位置；点的位置 → 两个变量；直线 → 线性拟合；透明度与边框 → 被选中的回撤时段样本；文字 → 样本区间、n、R²。</dd>
+        <dt>交互</dt><dd>悬停看日期与两组涨跌；年份下拉框筛选样本并重算 n、R²、回归线；点击回撤条后高亮该时段的样本；重置按钮恢复全部年份与未选状态。</dd>
+        <dt>理由</dt><dd>R09：散点 + 回归 + R² + 样本区间，并注明相关不等于因果；R23：提示第三变量与伪相关；R05：位置编码；R28 / R29：悬停细节、筛选状态与重置可见。</dd>
+        <dt>弱化或隐藏</dt><dd>不用原始价位做散点（避免共同趋势造成伪相关）；不展示置信区间与显著性检验，保持大白话；不把拟合线叫“预测线”；不用颜色区分年份，改用下拉筛选。</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="readme" id="view-notes">
+    <h2>口径与说明</h2>
+    <ul>
+      <li><strong>价格：</strong>收盘价；不复权，不含分红；区间涨跌 = 最后收盘价 / 首日收盘价 − 1。</li>
+      <li><strong>回撤：</strong>从阶段高点到随后低点的收盘价跌幅；单日跌幅按相邻交易日收盘价计算。回撤条按幅度取前 3 次。</li>
+      <li><strong>沪深300：</strong>收盘指数，与股价同区间、同起点 = 100；两者都只算价格，不含分红。</li>
+      <li><strong>布伦特：</strong>原油价格，美元/桶；与股价同起点 = 100；仅作相对走势对照，不作为因果证据。</li>
+      <li><strong>散点：</strong>5 个交易日滚动涨跌（相邻样本有重叠）；R² 来自线性拟合；相关不等于因果。</li>
+      <li><strong>顶部“与油价日收益相关”卡：</strong>日简单收益率、全样本 446 对（447 个交易日去掉首日），r = 0.185、R² = 0.034；固定为全样本，不随散点的年份筛选变化；相关不等于因果。</li>
+      <li><strong>顶部“近期事实”条：</strong>近 5 个交易日（2026-11-20 → 2026-11-27），收盘价 13.22 → 12.51 元，−5.37%；短窗口，不代表全区间。主图、回撤和顶部全样本指标仍用 2025-01-22 至 2026-11-27 全区间。</li>
+      <li><strong>没有展示：</strong>K 线、均线、成交量、行业指数（sector）。这是为了少术语，也避免把行业指数或油价误当成股价的原因。</li>
+      <li><strong>数据来源：</strong>腾讯行情 · 不复权（按工作区 data.js 的元数据）；沪深300、布伦特字段随同一工作区数据文件提供。数据时间：2025-01-22 至 2026-11-27，最新交易日 2026-11-27。</li>
+      <li><strong>边界：</strong>本页只摆事实，不提供买卖建议，不预测未来，也不包含你的买入成本。</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    数据来源：腾讯行情 · 不复权 · 数据区间：2025-01-22 至 2026-11-27 · 最新交易日：2026-11-27 · 图表：ECharts（本地库）· 本页不构成投资建议。
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var warn = document.getElementById('load-warning');
+  if (!window.echarts || !window.DATA || !window.DATA.close || !window.DATA.dates) {
+    if (warn) warn.hidden = false;
+    return;
+  }
+
+  var D = window.DATA;
+  var dates = D.dates.slice();
+  var close = D.close.map(Number);
+  var hs300 = D.hs300.map(Number);
+  var brent = D.brent.map(Number);
+  var n = dates.length;
+  var baseClose = close[0];
+  var baseHs = hs300[0];
+  var baseBrent = brent[0];
+
+  var stockIdx = close.map(function (v) { return v / baseClose * 100; });
+  var hsIdx = hs300.map(function (v) { return v / baseHs * 100; });
+  var brentIdx = brent.map(function (v) { return v / baseBrent * 100; });
+
+  var firstDate = dates[0];
+  var lastDate = dates[n - 1];
+  var curClose = close[n - 1];
+  var minClose = Math.min.apply(null, close);
+  var maxClose = Math.max.apply(null, close);
+  var belowCount = close.filter(function (v) { return v <= curClose; }).length;
+  var belowPct = belowCount / n * 100;
+  var stockReturnPct = (close[n - 1] / baseClose - 1) * 100;
+  var hsReturnPct = (hs300[n - 1] / baseHs - 1) * 100;
+  var brentReturnPct = (brent[n - 1] / baseBrent - 1) * 100;
+  var maxCloseDate = dates[close.indexOf(maxClose)];
+  var minCloseDate = dates[close.indexOf(minClose)];
+
+  function fmtNum(v, digits) {
+    return Number(v).toLocaleString('en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+  function pct(v, digits) {
+    var d = digits == null ? 1 : digits;
+    return (v > 0 ? '+' : '') + v.toFixed(d) + '%';
+  }
+  function cv(name) {
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
+  }
+
+  function computeEpisodes() {
+    var eps = [];
+    var peak = -1;
+    var peakDate = '';
+    var trough = Infinity;
+    var troughDate = '';
+    var i;
+    for (i = 0; i < n; i++) {
+      var c = close[i];
+      if (c >= peak) {
+        if (peakDate && trough < peak) {
+          eps.push({
+            peakDate: peakDate,
+            peak: peak,
+            troughDate: troughDate,
+            trough: trough,
+            dd: (1 - trough / peak) * 100,
+            recoverDate: dates[i]
+          });
+        }
+        peak = c;
+        peakDate = dates[i];
+        trough = Infinity;
+        troughDate = '';
+      } else if (c < trough) {
+        trough = c;
+        troughDate = dates[i];
+      }
+    }
+    if (trough < peak) {
+      eps.push({
+        peakDate: peakDate,
+        peak: peak,
+        troughDate: troughDate,
+        trough: trough,
+        dd: (1 - trough / peak) * 100,
+        recoverDate: null
+      });
+    }
+    eps.sort(function (a, b) { return b.dd - a.dd; });
+    return eps;
+  }
+
+  var allEpisodes = computeEpisodes();
+  var topEpisodes = allEpisodes.slice(0, 3);
+
+  var daily = [];
+  for (var di = 1; di < n; di++) {
+    daily.push({
+      date: dates[di],
+      prevClose: close[di - 1],
+      close: close[di],
+      pct: (close[di] / close[di - 1] - 1) * 100
+    });
+  }
+  daily.sort(function (a, b) { return a.pct - b.pct; });
+  var topDrops = daily.slice(0, 5);
+
+  function ols(points) {
+    var m = points.length;
+    if (!m) return null;
+    var sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+    var xmin = Infinity, xmax = -Infinity;
+    var i, p;
+    for (i = 0; i < m; i++) {
+      p = points[i];
+      sx += p.x;
+      sy += p.y;
+      sxx += p.x * p.x;
+      sxy += p.x * p.y;
+      syy += p.y * p.y;
+      if (p.x < xmin) xmin = p.x;
+      if (p.x > xmax) xmax = p.x;
+    }
+    var mx = sx / m;
+    var my = sy / m;
+    var vx = sxx - m * mx * mx;
+    var vy = syy - m * my * my;
+    var cxy = sxy - m * mx * my;
+    var slope = vx > 0 ? cxy / vx : 0;
+    var intercept = my - slope * mx;
+    var r2 = (vx > 0 && vy > 0) ? (cxy * cxy) / (vx * vy) : 0;
+    var r = (vx > 0 && vy > 0) ? cxy / Math.sqrt(vx * vy) : 0;
+    return {
+      n: m,
+      slope: slope,
+      intercept: intercept,
+      r2: r2,
+      r: r,
+      xmin: xmin,
+      xmax: xmax
+    };
+  }
+
+  var pts5 = [];
+  for (var pi = 5; pi < n; pi++) {
+    pts5.push({
+      date: dates[pi],
+      x: (close[pi] / close[pi - 5] - 1) * 100,
+      y: (brent[pi] / brent[pi - 5] - 1) * 100
+    });
+  }
+  var dailyPts = [];
+  for (var dpi = 1; dpi < n; dpi++) {
+    dailyPts.push({
+      date: dates[dpi],
+      x: (close[dpi] / close[dpi - 1] - 1) * 100,
+      y: (brent[dpi] / brent[dpi - 1] - 1) * 100
+    });
+  }
+  var dailyStats = ols(dailyPts);
+
+  var state = {
+    selected: null,
+    year: 'all',
+    cb: false
+  };
+
+  var elState = document.getElementById('state-text');
+  var elYear = document.getElementById('year-filter');
+  var elMeta = document.getElementById('scatter-meta');
+  var elCb = document.getElementById('cb-btn');
+  var elReset = document.getElementById('reset-btn');
+  var elDrops = document.getElementById('drops-body');
+  var elScatterR2Inline = document.getElementById('scatter-r2-inline');
+  var elDailyR2 = document.getElementById('daily-r2');
+  var elDailyN = document.getElementById('daily-n');
+  var elDailyR = document.getElementById('daily-r');
+  var elDailyR2Card = document.getElementById('daily-r2-card');
+  var elDailyNCard = document.getElementById('daily-n-card');
+
+  var cOverview = echarts.init(document.getElementById('chart-overview'));
+  var cDrawdown = echarts.init(document.getElementById('chart-drawdown'));
+  var cPosition = echarts.init(document.getElementById('chart-position'));
+  var cOil = echarts.init(document.getElementById('chart-oil'));
+  var cScatter = echarts.init(document.getElementById('chart-scatter'));
+
+  function tooltipBase() {
+    return {
+      confine: true,
+      backgroundColor: '#ffffff',
+      borderColor: '#dbe3ef',
+      borderWidth: 1,
+      padding: [10, 12],
+      textStyle: { color: '#334155', fontSize: 12 },
+      extraCssText: 'box-shadow:none;border-radius:10px;'
+    };
+  }
+
+  function legendBase(names) {
+    return {
+      top: 0,
+      left: 0,
+      itemWidth: 18,
+      itemHeight: 8,
+      itemGap: 18,
+      textStyle: { color: cv('--text'), fontSize: 12 },
+      data: names
+    };
+  }
+
+  function overviewFormatter(params) {
+    if (!params || !params.length) return '';
+    var i = params[0].dataIndex;
+    var visible = {};
+    params.forEach(function (p) { visible[p.seriesName] = true; });
+    var html = '<div class="tt-title">' + dates[i] + '</div>';
+    if (visible['中国石油（起点=100）']) {
+      html += '<div class="tt-row"><span class="tt-dot stock"></span>中国石油：<b>' + close[i].toFixed(2) + ' 元</b> <span class="tt-muted">（指数 ' + stockIdx[i].toFixed(1) + '）</span></div>';
+    }
+    if (visible['沪深300（起点=100）']) {
+      html += '<div class="tt-row"><span class="tt-dot bench"></span>沪深300：<b>' + fmtNum(hs300[i], 2) + ' 点</b> <span class="tt-muted">（指数 ' + hsIdx[i].toFixed(1) + '）</span></div>';
+    }
+    return html;
+  }
+
+  function overviewOption() {
+    var markAreas = state.selected ? [[
+      { xAxis: state.selected.peakDate },
+      { xAxis: state.selected.troughDate }
+    ]] : [];
+    return {
+      animation: false,
+      aria: { enabled: true },
+      legend: legendBase(['中国石油（起点=100）', '沪深300（起点=100）']),
+      grid: { left: 58, right: 26, top: 48, bottom: 44 },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#dbe3ef',
+        borderWidth: 1,
+        padding: [10, 12],
+        textStyle: { color: '#334155', fontSize: 12 },
+        extraCssText: 'box-shadow:none;border-radius:10px;',
+        axisPointer: { type: 'line', lineStyle: { color: cv('--range'), type: 'dashed' } },
+        formatter: overviewFormatter
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: dates,
+        axisLine: { lineStyle: { color: cv('--line') } },
+        axisTick: { show: false },
+        axisLabel: {
+          color: cv('--muted'),
+          fontSize: 11,
+          interval: Math.floor(n / 8),
+          formatter: function (value) { return value.slice(0, 7); }
+        },
+        splitLine: { show: false }
+      },
+      yAxis: {
+        type: 'value',
+        min: 80,
+        max: 180,
+        interval: 20,
+        name: '指数（2025-01-22 = 100；纵轴从 80 起）',
+        nameLocation: 'end',
+        nameGap: 12,
+        nameTextStyle: { color: cv('--muted'), fontSize: 11, align: 'left' },
+        axisLabel: { color: cv('--muted'), fontSize: 11 },
+        splitLine: { lineStyle: { color: '#eef2f7' } }
+      },
+      series: [
+        {
+          name: '中国石油（起点=100）',
+          type: 'line',
+          data: stockIdx,
+          showSymbol: false,
+          symbol: 'none',
+          smooth: false,
+          lineStyle: { width: 2.6, color: cv('--stock') },
+          itemStyle: { color: cv('--stock') },
+          emphasis: { focus: 'series' },
+          markLine: {
+            silent: true,
+            symbol: 'none',
+            lineStyle: { color: cv('--range'), type: 'dashed', width: 1 },
+            label: { show: false },
+            data: [{ yAxis: 100 }]
+          },
+          markArea: {
+            silent: true,
+            itemStyle: { color: 'rgba(37, 99, 235, 0.10)' },
+            label: { show: false },
+            data: markAreas
+          }
+        },
+        {
+          name: '沪深300（起点=100）',
+          type: 'line',
+          data: hsIdx,
+          showSymbol: false,
+          symbol: 'none',
+          smooth: false,
+          lineStyle: { width: 1.8, color: cv('--benchmark'), type: 'dashed' },
+          itemStyle: { color: cv('--benchmark') },
+          emphasis: { focus: 'series' }
+        }
+      ]
+    };
+  }
+
+  function drawdownFormatter(params) {
+    var e = topEpisodes[params.dataIndex];
+    if (!e) return '';
+    var recovery = e.recoverDate ? (e.recoverDate + ' 收复') : ('截至 ' + lastDate + ' 尚未收复');
+    return '<div class="tt-title">第 ' + (params.dataIndex + 1) + ' 次回撤</div>' +
+      '<div class="tt-row">高点：<b>' + e.peak.toFixed(2) + ' 元</b>（' + e.peakDate + '）</div>' +
+      '<div class="tt-row">低点：<b>' + e.trough.toFixed(2) + ' 元</b>（' + e.troughDate + '）</div>' +
+      '<div class="tt-row">回撤：<b style="color:' + cv('--down') + '">-' + e.dd.toFixed(1) + '%</b></div>' +
+      '<div class="tt-row tt-muted">' + recovery + '</div>';
+  }
+
+  function drawdownOption() {
+    var maxDd = topEpisodes.length ? topEpisodes[0].dd : 0;
+    var axisMax = Math.ceil(maxDd / 10) * 10;
+    if (axisMax < 10) axisMax = 10;
+    var data = topEpisodes.map(function (e) {
+      var isSelected = state.selected === e;
+      return {
+        value: Number(e.dd.toFixed(2)),
+        itemStyle: {
+          color: cv('--down'),
+          opacity: state.selected && !isSelected ? 0.45 : 1,
+          borderColor: isSelected ? cv('--ink') : 'transparent',
+          borderWidth: isSelected ? 2 : 0
+        }
+      };
+    });
+    return {
+      animation: false,
+      aria: { enabled: true },
+      grid: { left: 176, right: 58, top: 16, bottom: 46 },
+      tooltip: {
+        trigger: 'item',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#dbe3ef',
+        borderWidth: 1,
+        padding: [10, 12],
+        textStyle: { color: '#334155', fontSize: 12 },
+        extraCssText: 'box-shadow:none;border-radius:10px;',
+        formatter: drawdownFormatter
+      },
+      xAxis: {
+        type: 'value',
+        min: 0,
+        max: axisMax,
+        name: '跌幅（%；条形从 0 起）',
+        nameLocation: 'middle',
+        nameGap: 27,
+        nameTextStyle: { color: cv('--muted'), fontSize: 11 },
+        axisLabel: { color: cv('--muted'), fontSize: 11, formatter: '{value}%' },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        splitLine: { lineStyle: { color: '#eef2f7' } }
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: topEpisodes.map(function (e) { return e.peakDate + ' → ' + e.troughDate; }),
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: cv('--text'), fontSize: 11.5, lineHeight: 16 }
+      },
+      series: [
+        {
+          type: 'bar',
+          name: '回撤幅度',
+          barWidth: 22,
+          data: data,
+          label: {
+            show: true,
+            position: 'right',
+            color: cv('--down'),
+            fontSize: 12,
+            fontWeight: 600,
+            formatter: function (p) { return '▼ -' + Number(p.value).toFixed(1) + '%'; }
+          },
+          emphasis: { itemStyle: { borderColor: cv('--ink'), borderWidth: 1.5 } }
+        }
+      ]
+    };
+  }
+
+  function positionOption() {
+    return {
+      animation: false,
+      aria: { enabled: true },
+      grid: { left: 34, right: 34, top: 26, bottom: 32 },
+      tooltip: {
+        trigger: 'item',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#dbe3ef',
+        borderWidth: 1,
+        padding: [10, 12],
+        textStyle: { color: '#334155', fontSize: 12 },
+        extraCssText: 'box-shadow:none;border-radius:10px;',
+        formatter: function () {
+          return '<div class="tt-title">' + dates[n - 1] + ' 收盘</div>' +
+            '<div class="tt-row"><b>' + curClose.toFixed(2) + ' 元</b>（不复权）</div>' +
+            '<div class="tt-row tt-muted">两年收盘区间：' + minClose.toFixed(2) + '–' + maxClose.toFixed(2) + ' 元</div>';
+        }
+      },
+      xAxis: {
+        type: 'value',
+        min: minClose,
+        max: maxClose,
+        splitNumber: 4,
+        axisLine: { lineStyle: { color: cv('--line') } },
+        axisTick: { show: false },
+        axisLabel: {
+          color: cv('--muted'),
+          fontSize: 11,
+          formatter: function (value) { return Number(value).toFixed(2) + ' 元'; },
+          hideOverlap: true
+        },
+        splitLine: { show: false }
+      },
+      yAxis: { type: 'value', min: -1, max: 1, show: false },
+      series: [
+        {
+          type: 'line',
+          data: [[minClose, 0], [maxClose, 0]],
+          symbol: 'none',
+          silent: true,
+          tooltip: { show: false },
+          lineStyle: { width: 14, color: cv('--range') },
+          z: 1
+        },
+        {
+          type: 'scatter',
+          name: '现在',
+          data: [[curClose, 0]],
+          symbolSize: 17,
+          itemStyle: { color: cv('--stock'), borderColor: '#ffffff', borderWidth: 3 },
+          label: {
+            show: true,
+            position: 'top',
+            distance: 12,
+            color: cv('--ink'),
+            fontSize: 13,
+            fontWeight: 600,
+            formatter: '现在 ' + curClose.toFixed(2) + ' 元'
+          },
+          z: 3
+        }
+      ]
+    };
+  }
+
+  function oilFormatter(params) {
+    if (!params || !params.length) return '';
+    var i = params[0].dataIndex;
+    var visible = {};
+    params.forEach(function (p) { visible[p.seriesName] = true; });
+    var html = '<div class="tt-title">' + dates[i] + '</div>';
+    if (visible['中国石油（起点=100）']) {
+      html += '<div class="tt-row"><span class="tt-dot stock"></span>中国石油：<b>' + close[i].toFixed(2) + ' 元</b> <span class="tt-muted">（指数 ' + stockIdx[i].toFixed(1) + '）</span></div>';
+    }
+    if (visible['布伦特原油（起点=100）']) {
+      html += '<div class="tt-row"><span class="tt-dot oil"></span>布伦特原油：<b>' + brent[i].toFixed(2) + ' 美元/桶</b> <span class="tt-muted">（指数 ' + brentIdx[i].toFixed(1) + '）</span></div>';
+    }
+    return html;
+  }
+
+  function oilOption() {
+    return {
+      animation: false,
+      aria: { enabled: true },
+      legend: legendBase(['中国石油（起点=100）', '布伦特原油（起点=100）']),
+      grid: { left: 58, right: 26, top: 48, bottom: 44 },
+      tooltip: {
+        trigger: 'axis',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#dbe3ef',
+        borderWidth: 1,
+        padding: [10, 12],
+        textStyle: { color: '#334155', fontSize: 12 },
+        extraCssText: 'box-shadow:none;border-radius:10px;',
+        axisPointer: { type: 'line', lineStyle: { color: cv('--range'), type: 'dashed' } },
+        formatter: oilFormatter
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: dates,
+        axisLine: { lineStyle: { color: cv('--line') } },
+        axisTick: { show: false },
+        axisLabel: {
+          color: cv('--muted'),
+          fontSize: 11,
+          interval: Math.floor(n / 8),
+          formatter: function (value) { return value.slice(0, 7); }
+        },
+        splitLine: { show: false }
+      },
+      yAxis: {
+        type: 'value',
+        min: 70,
+        max: 190,
+        interval: 20,
+        name: '指数（2025-01-22 = 100；纵轴从 70 起）',
+        nameLocation: 'end',
+        nameGap: 12,
+        nameTextStyle: { color: cv('--muted'), fontSize: 11, align: 'left' },
+        axisLabel: { color: cv('--muted'), fontSize: 11 },
+        splitLine: { lineStyle: { color: '#eef2f7' } }
+      },
+      series: [
+        {
+          name: '中国石油（起点=100）',
+          type: 'line',
+          data: stockIdx,
+          showSymbol: false,
+          symbol: 'none',
+          smooth: false,
+          lineStyle: { width: 2.6, color: cv('--stock') },
+          itemStyle: { color: cv('--stock') },
+          emphasis: { focus: 'series' }
+        },
+        {
+          name: '布伦特原油（起点=100）',
+          type: 'line',
+          data: brentIdx,
+          showSymbol: false,
+          symbol: 'none',
+          smooth: false,
+          lineStyle: { width: 2.2, color: cv('--oil') },
+          itemStyle: { color: cv('--oil') },
+          emphasis: { focus: 'series' }
+        }
+      ]
+    };
+  }
+
+  function scatterSubset() {
+    if (state.year === 'all') return pts5.slice();
+    return pts5.filter(function (p) { return p.date.slice(0, 4) === state.year; });
+  }
+
+  function scatterFormatter(params) {
+    var d = params.data;
+    if (!d || !d.date) return '';
+    return '<div class="tt-title">' + d.date + '（5 日窗口结束）</div>' +
+      '<div class="tt-row">中国石油 5 日涨跌：<b>' + pct(d.value[0], 1) + '</b></div>' +
+      '<div class="tt-row">布伦特原油 5 日涨跌：<b>' + pct(d.value[1], 1) + '</b></div>' +
+      '<div class="tt-row tt-muted">只表示同期关联，不代表因果</div>';
+  }
+
+  function scatterOption(filtered, stats) {
+    var data = filtered.map(function (p) {
+      var inSelected = state.selected &&
+        p.date >= state.selected.peakDate &&
+        p.date <= state.selected.troughDate;
+      return {
+        value: [p.x, p.y],
+        date: p.date,
+        itemStyle: {
+          color: cv('--stock'),
+          opacity: state.selected ? (inSelected ? 1 : 0.12) : 0.55,
+          borderColor: inSelected ? cv('--ink') : 'transparent',
+          borderWidth: inSelected ? 1.5 : 0
+        }
+      };
+    });
+    var lineData = [];
+    if (stats && stats.n > 1 && stats.xmax > stats.xmin) {
+      lineData = [
+        [stats.xmin, stats.intercept + stats.slope * stats.xmin],
+        [stats.xmax, stats.intercept + stats.slope * stats.xmax]
+      ];
+    }
+    return {
+      animation: false,
+      aria: { enabled: true },
+      legend: legendBase(['5日涨跌样本', '回归线']),
+      grid: { left: 66, right: 26, top: 50, bottom: 54 },
+      tooltip: {
+        trigger: 'item',
+        confine: true,
+        backgroundColor: '#ffffff',
+        borderColor: '#dbe3ef',
+        borderWidth: 1,
+        padding: [10, 12],
+        textStyle: { color: '#334155', fontSize: 12 },
+        extraCssText: 'box-shadow:none;border-radius:10px;',
+        formatter: scatterFormatter
+      },
+      xAxis: {
+        type: 'value',
+        scale: true,
+        name: '中国石油 5 日涨跌（%）',
+        nameLocation: 'middle',
+        nameGap: 32,
+        nameTextStyle: { color: cv('--muted'), fontSize: 11 },
+        axisLine: { onZero: true, lineStyle: { color: cv('--line') } },
+        axisTick: { show: false },
+        axisLabel: { color: cv('--muted'), fontSize: 11, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: '#eef2f7' } }
+      },
+      yAxis: {
+        type: 'value',
+        scale: true,
+        name: '布伦特原油 5 日涨跌（%）',
+        nameLocation: 'middle',
+        nameGap: 44,
+        nameTextStyle: { color: cv('--muted'), fontSize: 11 },
+        axisLine: { onZero: true, lineStyle: { color: cv('--line') } },
+        axisTick: { show: false },
+        axisLabel: { color: cv('--muted'), fontSize: 11, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: '#eef2f7' } }
+      },
+      series: [
+        {
+          name: '5日涨跌样本',
+          type: 'scatter',
+          data: data,
+          symbolSize: 7,
+          emphasis: { focus: 'self' }
+        },
+        {
+          name: '回归线',
+          type: 'line',
+          data: lineData,
+          symbol: 'none',
+          smooth: false,
+          silent: true,
+          tooltip: { show: false },
+          lineStyle: { width: 2, color: cv('--ink'), opacity: 0.65 },
+          z: 1
+        }
+      ]
+    };
+  }
+
+  function renderDropsTable() {
+    if (!elDrops) return;
+    elDrops.innerHTML = topDrops.map(function (d) {
+      return '<tr>' +
+        '<td>' + d.date + '</td>' +
+        '<td class="num">' + d.prevClose.toFixed(2) + '</td>' +
+        '<td class="num">' + d.close.toFixed(2) + '</td>' +
+        '<td class="num down">▼ -' + Math.abs(d.pct).toFixed(2) + '%</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function updateStateText() {
+    var sel = state.selected
+      ? (state.selected.peakDate + ' → ' + state.selected.troughDate + '（-' + state.selected.dd.toFixed(1) + '%）')
+      : '未选回撤';
+    var yearText = state.year === 'all' ? '全部年份' : state.year + ' 年';
+    var colorText = state.cb ? '蓝橙（色盲友好）' : '红涨绿跌';
+    if (elState) {
+      elState.textContent = '当前：' + (state.selected ? '已选回撤 ' + sel : sel) +
+        ' · 散点=' + yearText + ' · 配色=' + colorText;
+    }
+  }
+
+  function updateScatter() {
+    var filtered = scatterSubset();
+    var stats = ols(filtered);
+    if (elMeta) {
+      if (filtered.length && stats) {
+        elMeta.textContent = '样本区间：' + filtered[0].date + ' 至 ' + filtered[filtered.length - 1].date +
+          ' · n=' + stats.n + ' · R²≈' + stats.r2.toFixed(2) +
+          '（5 日滚动涨跌，相邻样本有重叠）';
+      } else {
+        elMeta.textContent = '当前筛选下没有样本';
+      }
+    }
+    if (elScatterR2Inline) elScatterR2Inline.textContent = stats && stats.n ? stats.r2.toFixed(2) : '—';
+    cScatter.setOption(scatterOption(filtered, stats));
+  }
+
+  function updateAll() {
+    document.body.classList.toggle('cb', state.cb);
+    if (elYear) elYear.value = state.year;
+    if (elCb) {
+      elCb.setAttribute('aria-pressed', state.cb ? 'true' : 'false');
+      elCb.textContent = state.cb ? '色盲友好配色：已开启' : '色盲友好配色（蓝橙）';
+    }
+    cOverview.setOption(overviewOption());
+    cDrawdown.setOption(drawdownOption());
+    cPosition.setOption(positionOption());
+    cOil.setOption(oilOption());
+    updateScatter();
+    updateStateText();
+  }
+
+  cDrawdown.on('click', function (params) {
+    var ep = topEpisodes[params.dataIndex];
+    if (!ep) return;
+    state.selected = state.selected === ep ? null : ep;
+    updateAll();
+  });
+
+  if (elYear) {
+    elYear.addEventListener('change', function () {
+      state.year = elYear.value;
+      updateAll();
+    });
+  }
+
+  if (elCb) {
+    elCb.addEventListener('click', function () {
+      state.cb = !state.cb;
+      updateAll();
+    });
+  }
+
+  if (elReset) {
+    elReset.addEventListener('click', function () {
+      state.selected = null;
+      state.year = 'all';
+      state.cb = false;
+      updateAll();
+    });
+  }
+
+  renderDropsTable();
+  if (elDailyR2) elDailyR2.textContent = dailyStats ? dailyStats.r2.toFixed(3) : '—';
+  if (elDailyN) elDailyN.textContent = dailyStats ? String(dailyStats.n) : '—';
+  if (elDailyR) elDailyR.textContent = dailyStats ? dailyStats.r.toFixed(3) : '—';
+  if (elDailyR2Card) elDailyR2Card.textContent = dailyStats ? dailyStats.r2.toFixed(3) : '—';
+  if (elDailyNCard) elDailyNCard.textContent = dailyStats ? String(dailyStats.n) : '—';
+
+  updateAll();
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      cOverview.resize();
+      cDrawdown.resize();
+      cPosition.resize();
+      cOil.resize();
+      cScatter.resize();
+    }, 120);
+  });
+})();
+</script>
+</body>
+</html>

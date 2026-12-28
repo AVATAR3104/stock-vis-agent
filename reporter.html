@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>中国石油 2025-01—2026-11：区间涨幅 52.0%，最大回撤 34.4%</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root {
+  --up: #C92A2A;
+  --down: #2B8A3E;
+  --ink: #111827;
+  --muted: #6B7280;
+  --line: #E5E7EB;
+  --soft: #F8FAFC;
+}
+body.cb { --up: #1971C2; --down: #E8590C; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body { color: var(--ink); }
+.head .eyebrow { margin: 0 0 6px; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.head h1 { margin: 0 0 8px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.28; font-weight: 650; letter-spacing: .01em; color: #111; }
+.head .sub { margin: 0 0 14px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.lede { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid #D9480F; border-radius: 0 8px 8px 0; background: #FAFAFA; color: #333; font-size: 13px; line-height: 1.8; }
+.lede b { font-weight: 650; color: #111; }
+.cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.card { padding: 12px 13px; border-color: #E9ECEF; background: #fff; }
+.card-k { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; letter-spacing: .02em; }
+.card b { display: block; margin-bottom: 4px; font-size: clamp(18px, 2.2vw, 23px); line-height: 1.2; font-weight: 650; }
+.card-n { display: block; color: var(--muted); font-size: 10.5px; line-height: 1.55; }
+.up { color: var(--up) !important; }
+.down { color: var(--down) !important; }
+.compare-note { margin: 0 0 16px; color: #555; font-size: 11.5px; line-height: 1.7; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; padding: 8px 12px; border: 1px solid #E9ECEF; border-radius: 10px; background: #FAFAFA; font-size: 11.5px; }
+.range-chip { flex: 1 1 320px; min-width: 0; color: #374151; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { appearance: none; border: 1px solid #CED4DA; border-radius: 999px; background: #fff; color: #374151; padding: 4px 11px; font-family: inherit; font-size: 11px; line-height: 1.4; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #F1F3F5; }
+.btn:focus-visible { outline: 2px solid #1971C2; outline-offset: 2px; }
+.btn.small { padding: 3px 9px; font-size: 10.5px; }
+.panel-head { margin: 0 0 4px; }
+.panel h2 { margin: 0 0 4px; color: #111; font-size: 14.5px; line-height: 1.5; font-weight: 650; letter-spacing: .01em; }
+.view-no { display: inline-block; margin-right: 4px; padding: 1px 7px; border-radius: 999px; background: #F1F3F5; color: #495057; font-size: 10.5px; font-weight: 600; vertical-align: 1px; }
+.view-fact { color: #495057; font-size: 12px; font-weight: 500; }
+.view-sub { margin: 0 0 8px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+.panel { padding-bottom: 10px; }
+.chart.compare { height: 460px; }
+.chart.dd { height: 320px; }
+.chart.corr { height: 340px; }
+.reason { margin-bottom: 16px; padding: 9px 12px; border-color: #EEF0F2; background: #FAFAFA; color: #374151; font-size: 11.5px; line-height: 1.7; }
+.reason b { color: #111; font-weight: 650; }
+.list-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+.list-tools .list-title { flex: 1 1 auto; min-width: 0; line-height: 1.5; }
+.dd-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid #EDF0F2; }
+.dd-list li { border-bottom: 1px solid #EDF0F2; }
+.dd-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: center; width: 100%; padding: 8px 6px; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.dd-item:hover { background: var(--soft); }
+.dd-item.active { background: #FFF4E6; }
+.dd-item:focus-visible { outline: 2px solid #1971C2; outline-offset: -2px; }
+.dd-no { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; background: #374151; color: #fff; font-size: 10px; line-height: 1; }
+.dd-main { min-width: 0; }
+.dd-main b { display: block; color: #222; font-size: 11.5px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.dd-main em { display: block; color: var(--muted); font-size: 10.5px; font-style: normal; line-height: 1.5; overflow-wrap: anywhere; }
+.dd-pct { text-align: right; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.hint { margin: 6px 0 0; color: #8A94A6; font-size: 10.5px; line-height: 1.6; }
+.range-note { margin: 6px 0 0; color: #495057; font-size: 11px; line-height: 1.6; }
+.method-note { margin: 4px 0 0; color: #8A94A6; font-size: 10.5px; line-height: 1.65; }
+.src { margin-top: 6px; }
+.static-exit { display: none; position: fixed; z-index: 99; top: 10px; right: 10px; border: 0; border-radius: 999px; padding: 6px 11px; background: rgba(17, 24, 39, .78); color: #fff; font-family: inherit; font-size: 11px; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .16); }
+body.static-mode .toolbar,
+body.static-mode .reason,
+body.static-mode .interactive-only,
+body.static-mode .list-tools { display: none !important; }
+body.static-mode .static-exit { display: block; }
+body.static-mode .page { padding-top: 20px; }
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart.compare { height: 440px; }
+}
+@media (max-width: 480px) {
+  .head h1 { font-size: 22px; }
+  .card b { font-size: 20px; }
+  .chart.compare { height: 430px; }
+  .panel { padding: 11px 11px 8px; }
+  .reason { padding: 8px 10px; }
+}
+@media (max-width: 360px) {
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  .toolbar, .reason, .interactive-only, .list-tools, .static-exit { display: none !important; }
+}
+</style>
+<script src="assets/echarts.min.js"></script>
+<script src="data/data.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <p class="eyebrow">财经记者 · 中国石油 601857 · 日线收盘价</p>
+    <h1>中国石油 2025-01—2026-11：区间涨幅 52.0%，最大回撤 34.4%</h1>
+    <p class="sub">对比：沪深300 / 中证能源 000928 / 布伦特原油 · 区间：2025-01-22—2026-11-27（447 个交易日，约 22 个月）· 数据来源：腾讯行情（不复权）· 未计分红</p>
+  </header>
+
+  <p class="lede"><b>一句话读图：</b>中国石油区间 <span class="up">+52.00%</span>，明显高于沪深300 的 <span class="up">+7.01%</span>；但过程并不平滑——收盘价峰谷回撤 ≥10% 出现 <b>4 次</b>，最大回撤 <span class="down">-34.44%</span>；与布伦特的日收益相关 <b>r=0.185</b>（R²=0.034，n=446），日度联动有限，相关不等于因果。</p>
+
+  <section class="cards" aria-label="可引用数字">
+    <div class="card">
+      <span class="card-k">中国石油 · 区间涨跌幅</span>
+      <b class="up">▲ +52.00%</b>
+      <span class="card-n">8.23 → 12.51 元（收盘价，不复权）</span>
+    </div>
+    <div class="card">
+      <span class="card-k">沪深300 · 同期</span>
+      <b class="up">▲ +7.01%</b>
+      <span class="card-n">3797.02 → 4063.06 点</span>
+    </div>
+    <div class="card">
+      <span class="card-k">最大回撤 · 收盘价</span>
+      <b class="down">▼ -34.44%</b>
+      <span class="card-n">2026-03-04 → 2026-06-30（2026-10-26 收复）</span>
+    </div>
+    <div class="card">
+      <span class="card-k">与布伦特 · 日收益相关</span>
+      <b>r = 0.185</b>
+      <span class="card-n">R² = 0.034 · n = 446 · 相关≠因果</span>
+    </div>
+  </section>
+  <p class="compare-note">其他对比：中证能源 000928 2728.39 → 3297.32 点（<span class="up">+20.85%</span>）；布伦特原油 78.12 → 90.74 美元/桶（<span class="up">+16.15%</span>）。</p>
+
+  <div class="reason">
+    <b>设计理由卡 · 00 数字速览</b><br>
+    图表：指标卡（非坐标图）<br>
+    编码：数值 + 文字标签；涨跌用红/绿 + ▲▼ 与正负号冗余；色觉友好可切换蓝/橙<br>
+    交互：无（静态截图直接可读）<br>
+    理由：R15（红涨绿跌与冗余编码；蓝橙替代）· R21（标题与数字陈述事实）· R28（精确值可读）· R34（不只靠细微颜色提示状态）· R35（一屏一个主信号）<br>
+    弱化或隐藏：不展示全部日线数值；不使用装饰元素。
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <span class="range-chip" id="rangeChip" role="status" aria-live="polite">当前区间：2025-01-22—2026-11-27（447 个交易日）</span>
+    <span class="toolbar-btns">
+      <button type="button" class="btn" id="resetBtn">重置为全区间</button>
+      <button type="button" class="btn" id="colorBtn" aria-pressed="false">涨跌配色：红绿</button>
+      <button type="button" class="btn" id="staticBtn">静图模式</button>
+    </span>
+  </div>
+
+  <section class="panel" aria-labelledby="v1-title">
+    <div class="panel-head">
+      <h2 id="v1-title"><span class="view-no">01</span>归一化对比 <span class="view-fact">中国石油 +52.0%，沪深300 +7.0%（2025-01-22 = 100）</span></h2>
+      <p class="view-sub">同一区间、同一基准日；纵轴自 70 起（轴名已标注）；终点标签为区间涨跌幅；中证能源 000928 与布伦特为弱化参照。拖动下方时间滑块，会同步过滤回撤图与散点图。</p>
+    </div>
+    <div id="c1" class="chart compare" role="img" aria-label="归一化折线图：中国石油、沪深300、中证能源000928、布伦特原油；基期2025-01-22等于100；区间2025-01-22至2026-11-27。"></div>
+  </section>
+  <div class="reason">
+    <b>设计理由卡 · 01 归一化对比</b><br>
+    图表：归一化多序列折线图（4 条，共用线性刻度）<br>
+    编码：日期 → x 轴（位置）；收盘价指数化（2025-01-22 = 100）→ y 轴（共同刻度位置）；序列 → 颜色与线宽（类别）；终点标签 → 区间涨跌幅<br>
+    交互：图例点击筛选；时间滑块缩放/刷选并联动 02、03；悬停看日期、指数值与较基期变化（≤5 行）<br>
+    理由：R05（位置优先；Cleveland &amp; McGill 1984）· R06（时间趋势用折线）· R07（不同量纲先指数化，不用双 Y 轴）· R11（突出中国石油与沪深300）· R13（4 条线）· R17（纵轴自 70 起并标注）· R18（纵横比调整）· R22（统一区间与基准日）· R25/R26（概览优先与联动）· R28（tooltip 精确值）<br>
+    弱化或隐藏：开高低收、成交量（单位未标注）、market.js 行业快照；中证能源 000928 与布伦特弱化；不添加无可靠来源的事件注释。
+  </div>
+
+  <section class="panel" aria-labelledby="v2-title">
+    <div class="panel-head">
+      <h2 id="v2-title"><span class="view-no">02</span>回撤 <span class="view-fact">中国石油最大 -34.44%，≥10% 的深回撤 4 次</span></h2>
+      <p class="view-sub">中国石油为收盘价口径；布伦特回撤按布伦特自身前期高点计算（弱化参照，图例可开关）。阴影与编号只标中国石油的 ≥10% 深回撤区段，①—④ 对应下方清单；只标数据派生的峰谷日期与幅度，不添加无可靠来源的事件注释。</p>
+    </div>
+    <div id="c2" class="chart dd" role="img" aria-label="中国石油收盘价回撤与布伦特回撤（按各自前期高点计算）图：中国石油最大回撤负34.44%，大于等于10%的深回撤4次；区间2025-01-22至2026-11-27。"></div>
+    <div class="list-tools">
+      <span class="list-title">中国石油深回撤清单（收盘价口径；点击一行可联动到该区间）</span>
+      <button type="button" class="btn small" id="sortBtn">排序：按时间</button>
+    </div>
+    <ul class="dd-list" id="ddList"></ul>
+    <p class="hint interactive-only">提示：拖动 01 的时间滑块，或点击清单行，02 与 03 会同步到同一时间范围；“重置为全区间”可撤销。颜色不是唯一编码：涨跌同时用 ▲▼ 与正负号表示。</p>
+  </section>
+  <div class="reason">
+    <b>设计理由卡 · 02 回撤</b><br>
+    图表：回撤折线图（0 以下；中国石油主序列 + 布伦特弱参照）+ 4 个中国石油深回撤标记 + 中国石油回撤清单<br>
+    编码：日期 → x 轴（位置）；中国石油收盘价回撤 → y 轴（面积仅辅助）+ 峰谷阴影/编号；布伦特回撤（自身前期高点）→ y 轴（紫色 1.4px 细线，弱化）；清单 → 日期、峰谷收盘价、收复日、幅度<br>
+    交互：与 01 共享时间范围；图例开关两条回撤曲线；点击清单行缩放三图到该区间；清单按时间/幅度排序；悬停显示两条回撤、各自前高与所属区段<br>
+    理由：R05（面积仅辅助）· R06 · R11（主信号仍是中国石油最大回撤，布伦特弱化）· R22（同一时间范围；布伦特按自身前期高点计算并标注）· R26 · R27（select/filter/sort）· R33（无来源不加事件名）· R25/R28<br>
+    弱化或隐藏：布伦特回撤只作弱参照、不进清单；逐日数值；事件名称与原因；不把回撤写成因果故事。
+  </div>
+
+  <section class="panel" aria-labelledby="v3-title">
+    <div class="panel-head">
+      <h2 id="v3-title"><span class="view-no">03</span>油价联动 <span class="view-fact">r = 0.185，R² = 0.034（n = 446）</span></h2>
+      <p class="view-sub">散点：中国石油日简单收益率（y） vs 布伦特日简单收益率（x）；圆 = 2025 年、三角 = 2026 年，颜色同主色，图例可开关；OLS 回归线；样本 2025-01-23—2026-11-27（价格区间 2025-01-22—2026-11-27），n=446；相关不等于因果。</p>
+    </div>
+    <div id="c3" class="chart corr" role="img" aria-label="散点图：中国石油与布伦特日简单收益率，样本446；按年份用形状区分：2025年圆点、2026年三角，颜色同主色；含OLS回归线和零轴参考线；r等于0.185，R平方等于0.034。"></div>
+    <p class="range-note interactive-only" id="corrSel">当前选区：全区间（n=446）；r=0.185；R²=0.034。</p>
+    <p class="method-note">口径说明：用日简单收益率而非价格水平；价格水平相关 r≈0.79（R²≈0.62）受共同趋势影响，属伪相关风险，不作为“联动强度”引用。散点按年份用圆/三角区分、同主色；图例仅开关年份点的显示，r/R²/n 的全样本引用口径与时间滑块筛选/重算逻辑不变。相关不等于因果，仍可能受第三变量（大盘、汇率、交易时段等）影响。</p>
+  </section>
+  <div class="reason">
+    <b>设计理由卡 · 03 相关性</b><br>
+    图表：按年份双形状散点（圆 = 2025 年、三角 = 2026 年，同主色）+ OLS 回归线 + r/R²/n/样本区间标注<br>
+    编码：布伦特日简单收益率 → x 位置；中国石油日简单收益率 → y 位置；年份 → 形状（圆/三角）+ 图例（颜色保持主色，不增加类别色）；点 → 日样本（透明度处理重叠）；回归线 → 位置；文字 → r、R²、n、样本区间<br>
+    交互：图例开关 2025 / 2026 年份点；与 01 时间范围联动过滤；当前选区 r/R² 与全样本引用值分开显示；悬停日期与两个收益率；重置；图例开关不改变 r/R²/n 的全样本引用口径与时间筛选逻辑<br>
+    理由：R05（位置编码）· R09（散点 + 回归线 + R² + 样本区间）· R16（不增加类别颜色，用形状区分年份）· R23（相关不等于因果、第三变量与伪相关提示）· R25/R29（概览、状态可见与重置）<br>
+    弱化或隐藏：价格水平散点/相关（r≈0.79 受共同趋势影响）；逐点标签；不把相关写成因果；图例开关只影响点的显示，不改变引用数字。
+  </div>
+
+  <footer>
+    <p class="src">数据来源：腾讯行情（不复权） · 数据时间：2025-01-22 至 2026-11-27（447 个交易日）· 未计分红 · 指数名称：中证能源 000928 · 图表：ECharts 5.5.1（本地库）</p>
+    <p class="src">方法：收盘价指数化（2025-01-22 = 100）；最大回撤与深回撤均为收盘价、区间内历史高点至其后低点；02 的布伦特回撤按布伦特自身前期高点计算；03 散点按年份用圆/三角区分（同主色）；相关性为日简单收益率 Pearson；仅使用 data.js，不使用 market.js。</p>
+  </footer>
+</main>
+<button type="button" class="static-exit" id="staticExit">退出静图模式</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var D = window.DATA;
+  if (!D || !D.dates || typeof echarts === 'undefined') {
+    var main = document.querySelector('main');
+    if (main) {
+      var err = document.createElement('p');
+      err.style.color = '#b00020';
+      err.textContent = '数据或图表库加载失败：请确认本地 data.js 与 echarts.min.js 的相对路径。';
+      main.appendChild(err);
+    }
+    return;
+  }
+
+  var dates = D.dates;
+  var n = dates.length;
+  var close = D.close.map(Number);
+  var hs = D.hs300.map(Number);
+  var sec = D.sector.map(Number);
+  var brent = D.brent.map(Number);
+  var COL = { ptr: '#D9480F', hs: '#1971C2', sec: '#9AA3AE', br: '#7048E8' };
+  var MARK = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+
+  function fmtSignedPct(v, digits) {
+    if (v == null || !isFinite(v)) return '—';
+    var d = digits == null ? 2 : digits;
+    return (v >= 0 ? '+' : '') + Number(v).toFixed(d) + '%';
+  }
+  function norm(arr) {
+    var b = arr[0];
+    return arr.map(function (v) { return +(v / b * 100).toFixed(4); });
+  }
+  var nPtr = norm(close), nHs = norm(hs), nSec = norm(sec), nBr = norm(brent);
+
+  // 回撤：收盘价口径，百分比
+  var dd = new Array(n);
+  var runningPeak = close[0], runningPeakIdx = 0;
+  var maxDD = 0, maxDDPeakIdx = 0, maxDDTroughIdx = 0;
+  for (var i = 0; i < n; i++) {
+    if (close[i] > runningPeak) { runningPeak = close[i]; runningPeakIdx = i; }
+    dd[i] = (close[i] / runningPeak - 1) * 100;
+    if (dd[i] < maxDD) { maxDD = dd[i]; maxDDPeakIdx = runningPeakIdx; maxDDTroughIdx = i; }
+  }
+
+  // 布伦特回撤：按布伦特自身前期高点计算（百分比）
+  var brentDD = new Array(n);
+  var brentPeak = brent[0];
+  for (var j = 0; j < n; j++) {
+    if (brent[j] > brentPeak) brentPeak = brent[j];
+    brentDD[j] = (brent[j] / brentPeak - 1) * 100;
+  }
+
+  function findEpisodes() {
+    var eps = [];
+    var peak = close[0], peakIdx = 0;
+    var active = false, epPeakIdx = 0, epTroughIdx = 0, epMin = 0;
+    for (var i = 0; i < n; i++) {
+      if (close[i] > peak) { peak = close[i]; peakIdx = i; }
+      var cur = close[i] / peak - 1;
+      if (!active) {
+        if (cur <= -0.10) {
+          active = true;
+          epPeakIdx = peakIdx;
+          epTroughIdx = i;
+          epMin = cur;
+        }
+      } else {
+        if (cur < epMin) { epMin = cur; epTroughIdx = i; }
+        if (cur >= 0) {
+          eps.push({ peakIdx: epPeakIdx, troughIdx: epTroughIdx, recoveryIdx: i, depth: epMin * 100 });
+          active = false;
+        }
+      }
+    }
+    if (active) {
+      eps.push({ peakIdx: epPeakIdx, troughIdx: epTroughIdx, recoveryIdx: -1, depth: epMin * 100 });
+    }
+    eps.forEach(function (e, j) {
+      e.no = j + 1;
+      e.mark = MARK[j] || String(j + 1);
+      e.peak = dates[e.peakIdx];
+      e.trough = dates[e.troughIdx];
+      e.recovery = e.recoveryIdx >= 0 ? dates[e.recoveryIdx] : null;
+      e.peakClose = close[e.peakIdx];
+      e.troughClose = close[e.troughIdx];
+    });
+    return eps;
+  }
+  var episodes = findEpisodes();
+
+  function episodeAt(idx) {
+    for (var k = 0; k < episodes.length; k++) {
+      var e = episodes[k];
+      var end = e.recoveryIdx >= 0 ? e.recoveryIdx : n - 1;
+      if (idx >= e.peakIdx && idx <= end) return e;
+    }
+    return null;
+  }
+
+  var dateIndex = {};
+  dates.forEach(function (d, i) { dateIndex[d] = i; });
+
+  var returns = [];
+  for (var r = 1; r < n; r++) {
+    returns.push({
+      idx: r,
+      date: dates[r],
+      x: (brent[r] / brent[r - 1] - 1) * 100,
+      y: (close[r] / close[r - 1] - 1) * 100
+    });
+  }
+
+  function computeStats(points) {
+    var m = points.length;
+    if (m < 3) return null;
+    var sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    for (var i = 0; i < m; i++) {
+      var x = points[i].x, y = points[i].y;
+      sx += x;
+      sy += y;
+      sxx += x * x;
+      syy += y * y;
+      sxy += x * y;
+    }
+    var vx = m * sxx - sx * sx;
+    var vy = m * syy - sy * sy;
+    var cov = m * sxy - sx * sy;
+    var r = (vx > 0 && vy > 0) ? cov / Math.sqrt(vx * vy) : 0;
+    r = Math.max(-1, Math.min(1, r));
+    var slope = vx !== 0 ? cov / vx : 0;
+    var intercept = (sy - slope * sx) / m;
+    return { n: m, r: r, r2: r * r, slope: slope, intercept: intercept };
+  }
+  var fullStats = computeStats(returns);
+
+  function scatterData(points) {
+    return points.map(function (p) { return [p.x, p.y, p.date]; });
+  }
+  function byYear(points, year) {
+    return points.filter(function (p) { return p.date.slice(0, 4) === year; });
+  }
+  function fitData(stats, points) {
+    if (!stats || !points.length) return [];
+    var minX = Infinity, maxX = -Infinity;
+    for (var i = 0; i < points.length; i++) {
+      if (points[i].x < minX) minX = points[i].x;
+      if (points[i].x > maxX) maxX = points[i].x;
+    }
+    return [
+      [minX, stats.intercept + stats.slope * minX],
+      [maxX, stats.intercept + stats.slope * maxX]
+    ];
+  }
+
+  function endLabelFormatter(p) {
+    var nm = p.seriesName === '中证能源 000928' ? '能源' : p.seriesName;
+    var v = Array.isArray(p.value) ? p.value[p.value.length - 1] : p.value;
+    return nm + ' ' + fmtSignedPct(Number(v) - 100, 1);
+  }
+  function endLabelLayout() {
+    return { moveOverlap: 'shiftY' };
+  }
+
+  // 视图 1：归一化对比
+  var c1 = echarts.init(document.getElementById('c1'));
+  c1.setOption({
+    animation: false,
+    aria: {
+      enabled: true,
+      label: { description: '归一化折线图：中国石油、沪深300、中证能源000928、布伦特原油；基期2025-01-22等于100；纵轴自70起；区间2025-01-22至2026-11-27。' }
+    },
+    tooltip: {
+      trigger: 'axis',
+      confine: true,
+      axisPointer: { type: 'line', lineStyle: { color: '#9CA3AF', width: 1, type: 'dashed' } },
+      formatter: function (params) {
+        if (!params || !params.length) return '';
+        var out = ['<div style="font-weight:600;margin-bottom:4px">' + params[0].axisValue + '</div>'];
+        params.forEach(function (p) {
+          var v = Array.isArray(p.value) ? p.value[p.value.length - 1] : p.value;
+          out.push('<div style="display:flex;justify-content:space-between;gap:18px;line-height:1.7"><span>' + p.marker + p.seriesName + '</span><span style="font-weight:600">' + Number(v).toFixed(1) + '（' + fmtSignedPct(Number(v) - 100, 1) + '）</span></div>');
+        });
+        return out.join('');
+      }
+    },
+    legend: {
+      type: 'plain',
+      top: 0,
+      left: 0,
+      right: 0,
+      icon: 'roundRect',
+      itemWidth: 14,
+      itemHeight: 4,
+      itemGap: 14,
+      textStyle: { color: '#4B5563', fontSize: 11 },
+      inactiveColor: '#CED4DA',
+      data: ['中国石油', '沪深300', '中证能源 000928', '布伦特原油']
+    },
+    grid: { left: 46, right: 88, top: 64, bottom: 84 },
+    xAxis: {
+      type: 'category',
+      data: dates,
+      boundaryGap: false,
+      axisLine: { lineStyle: { color: '#CED4DA' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#6B7280', fontSize: 10, hideOverlap: true, formatter: function (v) { return v.slice(0, 7); } },
+      name: '日期',
+      nameLocation: 'middle',
+      nameGap: 28,
+      nameTextStyle: { color: '#6B7280', fontSize: 10 }
+    },
+    yAxis: {
+      type: 'value',
+      min: 70,
+      max: 180,
+      interval: 20,
+      name: '指数（基期100，自70起）',
+      nameTextStyle: { color: '#6B7280', fontSize: 10, align: 'left' },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: '#6B7280', fontSize: 10 },
+      splitLine: { lineStyle: { color: '#EEF1F4' } }
+    },
+    dataZoom: [
+      {
+        type: 'slider',
+        xAxisIndex: 0,
+        start: 0,
+        end: 100,
+        height: 18,
+        bottom: 8,
+        showDetail: false,
+        showDataShadow: false,
+        borderColor: '#E5E7EB',
+        backgroundColor: '#fff',
+        fillerColor: 'rgba(25,113,194,0.10)',
+        handleStyle: { color: '#fff', borderColor: '#1971C2' },
+        moveHandleSize: 0,
+        minValueSpan: 10,
+        brushSelect: false
+      }
+    ],
+    series: [
+      {
+        name: '中国石油',
+        type: 'line',
+        data: nPtr,
+        showSymbol: false,
+        symbol: 'circle',
+        smooth: false,
+        lineStyle: { width: 3, color: COL.ptr },
+        itemStyle: { color: COL.ptr },
+        emphasis: { focus: 'series' },
+        z: 5,
+        endLabel: { show: true, color: '#B23A0E', fontSize: 10.5, fontWeight: 600, distance: 6, formatter: endLabelFormatter },
+        labelLayout: endLabelLayout(),
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          lineStyle: { color: '#ADB5BD', type: 'dashed', width: 1 },
+          label: { show: true, position: 'insideStartTop', formatter: '基期 100', color: '#868E96', fontSize: 9.5 },
+          data: [{ yAxis: 100 }]
+        }
+      },
+      {
+        name: '沪深300',
+        type: 'line',
+        data: nHs,
+        showSymbol: false,
+        symbol: 'circle',
+        smooth: false,
+        lineStyle: { width: 2.2, color: COL.hs },
+        itemStyle: { color: COL.hs },
+        emphasis: { focus: 'series' },
+        z: 4,
+        endLabel: { show: true, color: '#1864AB', fontSize: 10.5, fontWeight: 600, distance: 6, formatter: endLabelFormatter },
+        labelLayout: endLabelLayout()
+      },
+      {
+        name: '中证能源 000928',
+        type: 'line',
+        data: nSec,
+        showSymbol: false,
+        symbol: 'circle',
+        smooth: false,
+        lineStyle: { width: 1.4, color: COL.sec },
+        itemStyle: { color: COL.sec },
+        emphasis: { focus: 'series' },
+        z: 2,
+        endLabel: { show: true, color: '#6B7280', fontSize: 10.5, fontWeight: 500, distance: 6, formatter: endLabelFormatter },
+        labelLayout: endLabelLayout()
+      },
+      {
+        name: '布伦特原油',
+        type: 'line',
+        data: nBr,
+        showSymbol: false,
+        symbol: 'circle',
+        smooth: false,
+        lineStyle: { width: 1.8, color: COL.br },
+        itemStyle: { color: COL.br },
+        emphasis: { focus: 'series' },
+        z: 3,
+        endLabel: { show: true, color: '#5F3DC4', fontSize: 10.5, fontWeight: 600, distance: 6, formatter: endLabelFormatter },
+        labelLayout: endLabelLayout()
+      }
+    ]
+  });
+
+  // 视图 2：回撤
+  var c2 = echarts.init(document.getElementById('c2'));
+  c2.setOption({
+    animation: false,
+    aria: {
+      enabled: true,
+      label: { description: '中国石油收盘价回撤与布伦特回撤图：中国石油最大回撤负34.44%，大于等于10%的深回撤4次；布伦特回撤按其自身前期高点计算；纵轴0到负40%。' }
+    },
+    tooltip: {
+      trigger: 'axis',
+      confine: true,
+      axisPointer: { type: 'line', lineStyle: { color: '#9CA3AF', width: 1, type: 'dashed' } },
+      formatter: function (params) {
+        if (!params || !params.length) return '';
+        var p0 = params[0];
+        var ds = p0.axisValue != null ? p0.axisValue : (p0.value && p0.value[0]);
+        var idx = dateIndex[ds];
+        if (idx == null) return '';
+        var hasPtr = false, hasBrent = false;
+        for (var k = 0; k < params.length; k++) {
+          if (params[k].seriesName === '中国石油回撤') hasPtr = true;
+          if (params[k].seriesName === '布伦特回撤') hasBrent = true;
+        }
+        var lines = ['<div style="font-weight:600;margin-bottom:4px">' + ds + '</div>'];
+        if (hasPtr) {
+          var ddVal = dd[idx];
+          var peakClose = close[idx] / (1 + ddVal / 100);
+          var ep = episodeAt(idx);
+          lines.push('<div>中国石油：收盘 ' + close[idx].toFixed(2) + ' 元 · 回撤 ' + ddVal.toFixed(2) + '% · 前高 ' + peakClose.toFixed(2) + ' 元</div>');
+          if (ep) {
+            var rec = ep.recovery ? (ep.recovery + ' 收复') : ('截至 ' + dates[n - 1] + ' 未收复');
+            lines.push('<div>深回撤 ' + ep.mark + '：' + ep.peak + ' → ' + ep.trough + '（' + ep.depth.toFixed(2) + '%）· ' + rec + '</div>');
+          }
+        }
+        if (hasBrent) {
+          var bdd = brentDD[idx];
+          var bpeak = brent[idx] / (1 + bdd / 100);
+          lines.push('<div>布伦特：回撤 ' + bdd.toFixed(2) + '% · 前高 ' + bpeak.toFixed(2) + ' 美元/桶</div>');
+        }
+        return lines.join('');
+      }
+    },
+    legend: {
+      type: 'plain',
+      top: 0,
+      left: 0,
+      right: 0,
+      icon: 'roundRect',
+      itemWidth: 14,
+      itemHeight: 4,
+      itemGap: 14,
+      textStyle: { color: '#4B5563', fontSize: 11 },
+      inactiveColor: '#CED4DA',
+      data: ['中国石油回撤', '布伦特回撤']
+    },
+    grid: { left: 56, right: 18, top: 38, bottom: 50 },
+    xAxis: {
+      type: 'category',
+      data: dates,
+      boundaryGap: false,
+      axisLine: { lineStyle: { color: '#CED4DA' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#6B7280', fontSize: 10, hideOverlap: true, formatter: function (v) { return v.slice(0, 7); } },
+      name: '日期',
+      nameLocation: 'middle',
+      nameGap: 26,
+      nameTextStyle: { color: '#6B7280', fontSize: 10 }
+    },
+    yAxis: {
+      type: 'value',
+      min: -40,
+      max: 0,
+      interval: 10,
+      name: '回撤（%）',
+      nameLocation: 'middle',
+      nameRotate: 90,
+      nameGap: 40,
+      nameTextStyle: { color: '#6B7280', fontSize: 10 },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: '#6B7280', fontSize: 10, formatter: function (v) { return v + '%'; } },
+      splitLine: { lineStyle: { color: '#EEF1F4' } }
+    },
+    dataZoom: [
+      { type: 'slider', xAxisIndex: 0, show: false, start: 0, end: 100, filterMode: 'none' }
+    ],
+    series: [
+      {
+        name: '中国石油回撤',
+        type: 'line',
+        data: dd,
+        showSymbol: false,
+        smooth: false,
+        lineStyle: { width: 1.5, color: '#4B5563' },
+        itemStyle: { color: '#4B5563' },
+        emphasis: { focus: 'series' },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(75,85,99,0.26)' },
+            { offset: 1, color: 'rgba(75,85,99,0.02)' }
+          ])
+        },
+        markPoint: {
+          symbol: 'circle',
+          symbolSize: 18,
+          itemStyle: { color: '#374151', borderColor: '#fff', borderWidth: 1.5 },
+          label: { show: true, position: 'inside', color: '#fff', fontSize: 10, fontWeight: 700 },
+          data: episodes.map(function (e) {
+            return {
+              name: e.mark,
+              coord: [dates[e.troughIdx], +e.depth.toFixed(2)],
+              value: +e.depth.toFixed(2),
+              label: { formatter: e.mark }
+            };
+          })
+        },
+        markArea: {
+          silent: true,
+          itemStyle: { color: 'rgba(75,85,99,0.075)' },
+          label: { show: false },
+          data: episodes.map(function (e) {
+            var endIdx = e.recoveryIdx >= 0 ? e.recoveryIdx : n - 1;
+            return [{ xAxis: dates[e.peakIdx] }, { xAxis: dates[endIdx] }];
+          })
+        },
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          lineStyle: { color: '#ADB5BD', type: 'dashed', width: 1 },
+          label: { show: true, position: 'insideEndTop', formatter: '中国石油最大回撤 ' + maxDD.toFixed(2) + '%', color: '#4B5563', fontSize: 10 },
+          data: [{ yAxis: maxDD }]
+        },
+        z: 5
+      },
+      {
+        name: '布伦特回撤',
+        type: 'line',
+        data: brentDD,
+        showSymbol: false,
+        smooth: false,
+        lineStyle: { width: 1.4, color: '#7048E8' },
+        itemStyle: { color: '#7048E8' },
+        emphasis: { focus: 'series' },
+        z: 3
+      }
+    ]
+  });
+
+  // 视图 3：相关性
+  var c3 = echarts.init(document.getElementById('c3'));
+  c3.setOption({
+    animation: false,
+    aria: {
+      enabled: true,
+      label: { description: '散点图：布伦特日简单收益率与中国石油日简单收益率，样本446；按年份用形状区分：2025年圆点、2026年三角，颜色同主色；含OLS回归线和零轴参考线；r等于0.185，R平方等于0.034。' }
+    },
+    tooltip: {
+      trigger: 'item',
+      confine: true,
+      formatter: function (p) {
+        if (p.seriesType !== 'scatter') return '';
+        var d = p.value[2];
+        return '<div style="font-weight:600;margin-bottom:4px">' + d + '</div>' +
+          '<div>布伦特日收益：' + Number(p.value[0]).toFixed(2) + '%</div>' +
+          '<div>中国石油日收益：' + Number(p.value[1]).toFixed(2) + '%</div>';
+      }
+    },
+    legend: {
+      type: 'plain',
+      top: 0,
+      left: 0,
+      right: 0,
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 16,
+      textStyle: { color: '#4B5563', fontSize: 11 },
+      inactiveColor: '#CED4DA',
+      data: [
+        { name: '2025 年', icon: 'circle' },
+        { name: '2026 年', icon: 'triangle' }
+      ]
+    },
+    grid: { left: 62, right: 22, top: 38, bottom: 58 },
+    xAxis: {
+      type: 'value',
+      scale: true,
+      name: '布伦特日收益（%）',
+      nameLocation: 'middle',
+      nameGap: 34,
+      nameTextStyle: { color: '#6B7280', fontSize: 10 },
+      axisLine: { onZero: false, lineStyle: { color: '#CED4DA' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#6B7280', fontSize: 10, formatter: function (v) { return v.toFixed(1) + '%'; } },
+      splitLine: { lineStyle: { color: '#EEF1F4' } }
+    },
+    yAxis: {
+      type: 'value',
+      scale: true,
+      name: '中国石油日收益（%）',
+      nameLocation: 'middle',
+      nameRotate: 90,
+      nameGap: 46,
+      nameTextStyle: { color: '#6B7280', fontSize: 10 },
+      axisLine: { onZero: false, lineStyle: { color: '#CED4DA' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#6B7280', fontSize: 10, formatter: function (v) { return v.toFixed(1) + '%'; } },
+      splitLine: { lineStyle: { color: '#EEF1F4' } }
+    },
+    series: [
+      {
+        id: 'scatter2025',
+        name: '2025 年',
+        type: 'scatter',
+        data: scatterData(byYear(returns, '2025')),
+        symbol: 'circle',
+        symbolSize: 6,
+        itemStyle: { color: 'rgba(217,72,15,0.44)', borderColor: 'rgba(217,72,15,0.18)' },
+        emphasis: { itemStyle: { color: '#D9480F', opacity: 1 }, scale: 1.5 }
+      },
+      {
+        id: 'scatter2026',
+        name: '2026 年',
+        type: 'scatter',
+        data: scatterData(byYear(returns, '2026')),
+        symbol: 'triangle',
+        symbolSize: 6,
+        itemStyle: { color: 'rgba(217,72,15,0.44)', borderColor: 'rgba(217,72,15,0.18)' },
+        emphasis: { itemStyle: { color: '#D9480F', opacity: 1 }, scale: 1.5 }
+      },
+      {
+        id: 'fit',
+        name: 'OLS 回归线',
+        type: 'line',
+        data: fitData(fullStats, returns),
+        showSymbol: false,
+        symbol: 'none',
+        smooth: false,
+        lineStyle: { width: 1.6, color: '#374151' },
+        silent: true,
+        z: 5,
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          lineStyle: { color: '#D0D5DD', type: 'dashed', width: 1 },
+          label: { show: false },
+          data: [{ yAxis: 0 }, { xAxis: 0 }]
+        }
+      }
+    ]
+  });
+
+  var rangeChip = document.getElementById('rangeChip');
+  var corrSel = document.getElementById('corrSel');
+  var currentRange = { i0: 0, i1: n - 1 };
+  var syncing = false;
+
+  function updateRangeUI() {
+    var i0 = currentRange.i0, i1 = currentRange.i1;
+    var full = i0 === 0 && i1 === n - 1;
+    rangeChip.textContent = '当前区间：' + dates[i0] + '—' + dates[i1] + '（' + (i1 - i0 + 1) + ' 个交易日）' + (full ? '' : ' · 已联动');
+    var sel = returns.filter(function (p) { return p.idx > i0 && p.idx <= i1; });
+    var st = computeStats(sel);
+    if (!st) {
+      corrSel.textContent = '当前选区：' + dates[i0] + '—' + dates[i1] + '（收益点不足 3 个，无法计算相关）';
+    } else {
+      corrSel.textContent = '当前选区：' + dates[i0] + '—' + dates[i1] + '（n=' + st.n + '）；r=' + st.r.toFixed(3) + '；R²=' + st.r2.toFixed(3) + (full ? '' : '（全样本引用值见上方）');
+    }
+  }
+
+  function updateScatter(i0, i1) {
+    var sel = returns.filter(function (p) { return p.idx > i0 && p.idx <= i1; });
+    var st = computeStats(sel);
+    c3.setOption({
+      series: [
+        { id: 'scatter2025', data: scatterData(byYear(sel, '2025')) },
+        { id: 'scatter2026', data: scatterData(byYear(sel, '2026')) },
+        { id: 'fit', data: fitData(st, sel) }
+      ]
+    });
+  }
+
+  function applyRange(i0, i1, fromChart) {
+    i0 = Math.max(0, Math.min(n - 1, i0));
+    i1 = Math.max(0, Math.min(n - 1, i1));
+    if (i1 < i0) { var t = i0; i0 = i1; i1 = t; }
+    currentRange.i0 = i0;
+    currentRange.i1 = i1;
+    var start = n > 1 ? (i0 / (n - 1)) * 100 : 0;
+    var end = n > 1 ? (i1 / (n - 1)) * 100 : 100;
+    syncing = true;
+    if (!fromChart) {
+      c1.dispatchAction({ type: 'dataZoom', start: start, end: end });
+    }
+    c2.dispatchAction({ type: 'dataZoom', start: start, end: end });
+    syncing = false;
+    updateRangeUI();
+    updateScatter(i0, i1);
+  }
+
+  function onZoom(e) {
+    if (syncing) return;
+    var p = (e.batch && e.batch.length) ? e.batch[0] : e;
+    var i0 = 0, i1 = n - 1;
+    if (typeof p.startValue === 'string' && dateIndex[p.startValue] != null) i0 = dateIndex[p.startValue];
+    else if (typeof p.startValue === 'number') i0 = Math.round(p.startValue);
+    else if (typeof p.start === 'number') i0 = Math.round(p.start / 100 * (n - 1));
+    if (typeof p.endValue === 'string' && dateIndex[p.endValue] != null) i1 = dateIndex[p.endValue];
+    else if (typeof p.endValue === 'number') i1 = Math.round(p.endValue);
+    else if (typeof p.end === 'number') i1 = Math.round(p.end / 100 * (n - 1));
+    applyRange(i0, i1, true);
+  }
+  c1.on('dataZoom', onZoom);
+
+  // 深回撤清单
+  var ddList = document.getElementById('ddList');
+  var sortBtn = document.getElementById('sortBtn');
+  var sortMode = 'time';
+  var activeNo = null;
+
+  function renderEpisodes() {
+    var list = episodes.slice();
+    list.sort(function (a, b) {
+      return sortMode === 'time' ? a.peakIdx - b.peakIdx : a.depth - b.depth;
+    });
+    ddList.innerHTML = list.map(function (e) {
+      var rec = e.recovery ? (e.recovery + ' 收复') : ('截至 ' + dates[n - 1] + ' 未收复');
+      return '<li><button type="button" class="dd-item' + (activeNo === e.no ? ' active' : '') + '" data-no="' + e.no + '" data-i0="' + e.peakIdx + '" data-i1="' + (e.recoveryIdx >= 0 ? e.recoveryIdx : n - 1) + '">' +
+        '<span class="dd-no">' + e.mark + '</span>' +
+        '<span class="dd-main"><b>' + e.peak + ' → ' + e.trough + '</b><em>收盘价 ' + e.peakClose.toFixed(2) + ' → ' + e.troughClose.toFixed(2) + ' 元 · ' + rec + '</em></span>' +
+        '<span class="dd-pct down">' + e.depth.toFixed(2) + '%</span>' +
+        '</button></li>';
+    }).join('');
+    Array.prototype.forEach.call(ddList.querySelectorAll('.dd-item'), function (btn) {
+      btn.addEventListener('click', function () {
+        if (document.body.classList.contains('static-mode')) return;
+        activeNo = Number(btn.getAttribute('data-no'));
+        Array.prototype.forEach.call(ddList.querySelectorAll('.dd-item'), function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        applyRange(Number(btn.getAttribute('data-i0')), Number(btn.getAttribute('data-i1')), false);
+      });
+    });
+    sortBtn.textContent = sortMode === 'time' ? '排序：按时间' : '排序：按幅度';
+  }
+  renderEpisodes();
+  sortBtn.addEventListener('click', function () {
+    sortMode = sortMode === 'time' ? 'depth' : 'time';
+    renderEpisodes();
+  });
+
+  function resetAll() {
+    sortMode = 'time';
+    activeNo = null;
+    renderEpisodes();
+    if (c1 && c1.dispatchAction) c1.dispatchAction({ type: 'legendAllSelect' });
+    applyRange(0, n - 1, false);
+  }
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+  // 涨跌配色：默认红涨绿跌，色觉友好切换为蓝/橙；符号始终保留
+  var colorBtn = document.getElementById('colorBtn');
+  colorBtn.addEventListener('click', function () {
+    var cb = document.body.classList.toggle('cb');
+    colorBtn.textContent = cb ? '涨跌配色：蓝橙' : '涨跌配色：红绿';
+    colorBtn.setAttribute('aria-pressed', cb ? 'true' : 'false');
+  });
+
+  // 静图模式：重置到全区间，隐藏工具栏/理由卡/交互提示，并隐藏时间滑块
+  function enterStatic() {
+    resetAll();
+    document.body.classList.add('static-mode');
+    c1.setOption({ dataZoom: [{ show: false }] });
+  }
+  function exitStatic() {
+    document.body.classList.remove('static-mode');
+    c1.setOption({ dataZoom: [{ show: true }] });
+  }
+  document.getElementById('staticBtn').addEventListener('click', enterStatic);
+  document.getElementById('staticExit').addEventListener('click', exitStatic);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('static-mode')) exitStatic();
+  });
+
+  updateRangeUI();
+  updateScatter(0, n - 1);
+
+  window.addEventListener('resize', function () {
+    c1.resize();
+    c2.resize();
+    c3.resize();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作业（2）· 四个角色 · Agent 生成的页面</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <h1>四个角色，四套 Agent 生成的界面</h1>
+    <p class="sub">同一批数据：中国石油 601857 / 中证能源 / 沪深300 / 布伦特（2025-01-22 至 2026-11-27）；行业快照 2026-12-27 14:36</p>
+  </header>
+
+  <div class="cards">
+    <div class="card"><b><a href="securities.html">证券公司</a></b>行业树图 + 异常候选表 + 行业剖面 + 背景；读者驱动、总览与监控</div>
+    <div class="card"><b><a href="quant.html">量化研究员</a></b>日收益分布 + 下三角相关矩阵 + 散点 OLS + 回撤；读者驱动、统计探索</div>
+    <div class="card"><b><a href="retail.html">普通股民</a></b>事件注释价格 + 成交量 + 价格分位；作者驱动、马提尼酒杯</div>
+  </div>
+  <div class="cards">
+    <div class="card"><b><a href="reporter.html">财经记者</a></b>归一化对比 + 回撤（含布伦特）+ 年份散点；作者驱动、可静态截图</div>
+    <div class="card"><b>共同约束</b>单 HTML、离线可开、≥3 视图、≥1 联动、≥3 类交互、标题/轴/单位/图例/来源与时间</div>
+    <div class="card"><b>依据</b>规则库 R01–R36；见 <code>../01_Agent/stock-vis-designer/</code></div>
+  </div>
+
+  <section class="panel">
+    <h3>说明</h3>
+    <p style="font-size:13px;line-height:1.8;margin:0">
+      本页四个页面均为 AI 子代理读取 Skill 后、按多轮对话生成的产物（对话记录见 <code>../02_对话记录/</code>）；
+      <code>../05_期望结果/</code> 是手工制作的参考/对照页面，不冒充 Agent 产物。
+    </p>
+  </section>
+
+  <p class="src">本目录所有页面引用本地 assets/echarts.min.js 与 data/ 下的数据文件，双击即可离线打开。</p>
+</main>
+</body>
+</html>
