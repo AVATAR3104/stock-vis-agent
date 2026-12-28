@@ -115,3 +115,134 @@ a { color: #0000FF; }
   .cards { grid-template-columns: 1fr; }
   .page { padding: 18px 14px 30px; }
 }
+
+/* 四个角色并排卡片 */
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+
+.role-card {
+  display: block;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 14px;
+  background: #fff;
+  text-decoration: none;
+  color: #555;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.role-card:hover,
+.role-card:focus {
+  border-color: #0000FF;
+  box-shadow: 0 2px 12px rgba(0, 0, 255, .09);
+}
+
+.role-card b {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #0000FF;
+}
+
+.role-card span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* 下方详细说明 */
+.detail-list {
+  margin: 4px 0 6px;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.95;
+  color: #333;
+}
+
+.detail-p {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #333;
+}
+
+.rule-link {
+  display: inline-block;
+  margin: 2px 0 10px;
+  border: 1px solid #0000FF;
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: #0000FF;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.rule-link:hover {
+  background: #0000FF;
+  color: #fff;
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 4px 0 2px;
+}
+
+.mini-table th,
+.mini-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.mini-table th { color: #777; font-weight: 500; }
+
+/* 规则页表格 */
+.rule-wrap { overflow-x: auto; }
+
+.rule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.rule-table th,
+.rule-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rule-table th {
+  background: #fafafa;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rule-table td.rid {
+  color: #0000FF;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rule-table td.rsrc { color: #666; width: 28%; }
+
+.rule-table code {
+  font-size: 11px;
+  background: #f6f6f6;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+@media (max-width: 1000px) {
+  .cards.four { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .cards.four { grid-template-columns: 1fr; }
+}
